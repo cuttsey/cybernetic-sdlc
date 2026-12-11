@@ -154,6 +154,7 @@ def cmd_new(repo, args) -> int:
     text = template.read_text(encoding="utf-8").replace("INT-0000", args.id)
     folder = repo.root / ("intents/drafts" if args.what == "intent" else "measures")
     target = folder / (f"{args.id}-{args.slug}.toml" if args.what == "intent" else f"{args.id}.toml")
+    folder.mkdir(parents=True, exist_ok=True)
     if target.exists():
         print(f"error: {target.relative_to(repo.root)} already exists")
         return 1
