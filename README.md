@@ -1,6 +1,6 @@
-# steered-sdlc
+# Cybernetic SDLC
 
-A git boilerplate for delivering software with AI agents by steering, not just speeding up.
+An AI agentic SDLC boilerplate for steering AI-native software delivery by goals, measures and exit criteria, with a full working example. Standard library Python only.
 
 Most AI-assisted delivery set-ups make work faster and then hope. This one gives the system what it needs to steer itself: a goal it can read, measures with baselines and tolerances, exit criteria that say what evidence is enough, an independent checker, a stop rule, and a way to question the standard itself. It runs on the Python standard library alone. There is nothing to install.
 
@@ -9,8 +9,8 @@ It is the working companion to the article *The cybernetic SDLC playbook: steeri
 ## Quick start
 
 ```bash
-git clone steered-sdlc.bundle steered-sdlc   # or clone your own remote
-cd steered-sdlc
+git clone https://github.com/cuttsey/cybernetic-sdlc.git
+cd cybernetic-sdlc
 make test         # engine tests
 make demo         # validate, run the acceptance checks, clear all six gates
 make demo-all     # the happy path plus three scenarios where the system refuses to proceed
