@@ -1,0 +1,14 @@
+# A measure card: what it answers, who owns it, how it is read, and what happens on breach.
+
+id = "flow.time_to_first_review_hours"
+question = "How long does a change wait for its first human review?"
+kind = "flow"
+unit = "hours"
+direction = "lower_better"
+source = "data/readings/flow.time_to_first_review_hours.csv"
+owner = "human:tech-lead"
+cadence = "daily"
+baseline_points = 60
+guardrail = "health.escaped_defects"
+on_breach = "Tech lead checks the paired guardrail before any change is made to the process."
+review_by = "2027-06-30"

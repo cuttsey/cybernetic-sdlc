@@ -1,0 +1,23 @@
+# How much an agent may do on its own, by risk class, and what it may never touch.
+# This file is a standard.
+
+[risk.low]
+approvals_required = 0
+note = "Reversible, internal, no customer data."
+
+[risk.medium]
+approvals_required = 1
+note = "Customer-facing, reversible within a day."
+
+[risk.high]
+approvals_required = 2
+note = "Money, regulated data, or hard to reverse."
+
+[protected]
+# Agents may never write to these paths. They define the standards the agents are judged by.
+paths = ["steer/**", "tests/**", "stages/**", "measures/**", "policy/**", "intents/INT-*.toml", ".claude/**", ".github/**", "CODEOWNERS", "CLAUDE.md"]
+agent_writable = ["intents/drafts/**"]
+
+[standards]
+# Files hashed into policy/standards.lock.
+paths = ["stages/*.toml", "measures/*.toml", "policy/*.toml", "intents/INT-*.toml"]

@@ -1,0 +1,37 @@
+# The design-stage artefact. Every requirement must trace to an acceptance check or a constraint,
+# and every check must be covered by at least one requirement.
+
+intent = "INT-0001"
+
+[[requirement]]
+id = "REQ-1"
+text = "The service accepts a UK postcode in any letter case and with or without a space, and stores it in standard form."
+covers = ["AC-1"]
+
+[[requirement]]
+id = "REQ-2"
+text = "The service rejects an invalid postcode or a blank address line or town, and changes nothing."
+covers = ["AC-2"]
+
+[[requirement]]
+id = "REQ-3"
+text = "Each successful change appends an audit entry naming the changed fields and a pseudonym for the customer."
+covers = ["AC-3"]
+
+[[requirement]]
+id = "REQ-4"
+text = "Only a verified session may change an address."
+covers = ["AC-4"]
+
+[[requirement]]
+id = "REQ-5"
+text = "No address value and no raw customer identifier may appear in the audit log."
+covers = ["C-1"]
+
+[ambiguities]
+open = []
+
+[[ambiguities.resolved]]
+question = "Should the pseudonym be reversible by support staff?"
+answer = "No. A one-way hash is enough for the audit purpose."
+resolved_by = "human:product-owner"

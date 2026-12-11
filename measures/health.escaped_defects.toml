@@ -1,0 +1,13 @@
+# A measure card: what it answers, who owns it, how it is read, and what happens on breach.
+
+id = "health.escaped_defects"
+question = "How many defects reach customers per week of releases?"
+kind = "health"
+unit = "defects per week"
+direction = "lower_better"
+source = "data/readings/health.escaped_defects.csv"
+owner = "human:service-owner"
+cadence = "daily"
+baseline_points = 60
+on_breach = "Release stops until the cause is understood."
+review_by = "2027-06-30"

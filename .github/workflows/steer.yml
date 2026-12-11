@@ -1,0 +1,30 @@
+name: steer
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  steer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Engine tests
+        run: make test
+      - name: Validate intents, measures and stages
+        run: python3 -m steer validate
+      - name: Standards match the approved lock
+        run: python3 -m steer verify-standards
+      - name: Scope check (agent branches only)
+        if: github.event_name == 'pull_request'
+        run: python3 -m steer scope --intent auto --agent-only --git-base origin/${{ github.base_ref }}
+      - name: Run acceptance checks
+        run: python3 -m steer checks --intent INT-0001
+      - name: Exit criteria for every stage
+        run: python3 -m steer loop --intent INT-0001

@@ -1,0 +1,14 @@
+{
+  "approvals": [
+    "human:release-manager"
+  ],
+  "attempts": 1,
+  "checked_by": "human:release-manager",
+  "checker_kind": "human",
+  "intent": "INT-0001",
+  "metrics": {
+    "rollback_rehearsed_days_ago": 12
+  },
+  "produced_by": "agent:release",
+  "stage": "deploy"
+}

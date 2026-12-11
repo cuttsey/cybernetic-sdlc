@@ -1,0 +1,20 @@
+{
+  "attempts": 1,
+  "checked_by": "ci:scope-guard",
+  "checker_kind": "deterministic",
+  "intent": "INT-0001",
+  "metrics": {
+    "rework_cycles": 1
+  },
+  "produced_by": "agent:builder",
+  "stage": "build",
+  "touched_files": [
+    "example/app/__init__.py",
+    "example/app/address.py",
+    "example/acceptance/__init__.py",
+    "example/acceptance/test_address.py",
+    "specs/INT-0001/spec.toml",
+    "evidence/INT-0001/build.json",
+    "policy/autonomy.toml"
+  ]
+}

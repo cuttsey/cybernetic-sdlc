@@ -1,0 +1,12 @@
+id = "INT-0000"
+question = "<The question this reading answers.>"
+kind = "flow"
+unit = "<unit>"
+direction = "lower_better"
+source = "data/readings/<id>.csv"
+owner = "human:<name>"
+cadence = "daily"
+baseline_points = 60
+guardrail = "<paired guardrail id, flow measures only>"
+on_breach = "<What happens, and who decides.>"
+review_by = "2027-06-30"

@@ -1,0 +1,14 @@
+# A measure card: what it answers, who owns it, how it is read, and what happens on breach.
+
+id = "health.p95_latency_ms"
+question = "How slow is the slowest typical request?"
+kind = "health"
+unit = "milliseconds"
+direction = "lower_better"
+source = "data/readings/health.p95_latency_ms.csv"
+owner = "human:service-owner"
+cadence = "daily"
+baseline_points = 60
+on_breach = "Release stops until latency is back under the limit."
+review_by = "2027-06-30"
+limit_max = 400

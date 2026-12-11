@@ -1,0 +1,64 @@
+# The goal ladder for one piece of work: purpose, outcome, acceptance, constraint.
+# This file is a standard. Agents may propose changes under intents/drafts/ but may not edit it.
+
+id = "INT-0001"
+title = "Self-service address change"
+status = "accepted"
+owner = "human:product-owner"
+risk_class = "medium"
+
+# Three to five readings that steer this work. One outcome, at least one health guardrail,
+# and every flow reading is paired with a guardrail.
+measures = [
+  "outcome.address_change_contacts",
+  "flow.time_to_first_review_hours",
+  "health.escaped_defects",
+  "health.p95_latency_ms",
+]
+
+[purpose]
+# Rung 1. One sentence, in the customer's words, with no numbers in it.
+statement = "A customer can change their address without contacting support."
+
+[outcome]
+# Rung 2. A reading, a baseline, a target, a tolerance and a date. The numbers are synthetic.
+measure = "outcome.address_change_contacts"
+baseline = 4000
+target = 2800
+tolerance_low = 2600
+tolerance_high = 3000
+release_date = "2026-09-01"
+review_date = "2026-11-01"
+
+# Rung 3. Acceptance: checks a machine can run. Each id appears in a test name, for example test_AC1_...
+[[acceptance]]
+id = "AC-1"
+description = "A valid UK postcode is accepted and stored in its standard form."
+
+[[acceptance]]
+id = "AC-2"
+description = "An invalid postcode, or a missing address line or town, is rejected and nothing is changed."
+
+[[acceptance]]
+id = "AC-3"
+description = "Every successful change writes an audit entry naming the fields that changed."
+
+[[acceptance]]
+id = "AC-4"
+description = "A session that has not been verified cannot change an address."
+
+# Rung 4. Constraint: what must never happen, whatever the target says.
+[[constraint]]
+id = "C-1"
+description = "The audit log never holds an address value or a customer identifier."
+
+[scope]
+# What an agent may change for this intent. Everything else is out of scope.
+allow = ["example/**", "specs/{intent}/**", "evidence/{intent}/**"]
+
+[checks]
+# The files whose content the test evidence is tied to. Change them and the evidence goes stale.
+sources = ["example/app/**/*.py", "example/acceptance/**/*.py"]
+
+[review]
+next_goal_review = "2027-01-29"

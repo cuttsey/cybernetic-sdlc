@@ -1,0 +1,19 @@
+# Exit criteria for this stage. A standard: changes need an approved lock update.
+
+stage = "plan"
+order = 1
+goal = "The goal is complete, owned, measurable and has baselines."
+evidence = ["evidence/{intent}/plan.json"]
+checker_kinds = ["human"]
+return_to = "plan"
+max_attempts = 3
+escalate_to = "human:product-owner"
+
+[[pass]]
+kind = "intent_complete"
+
+[[pass]]
+kind = "baselines"
+
+[[pass]]
+kind = "approval"

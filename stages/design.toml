@@ -1,0 +1,17 @@
+# Exit criteria for this stage. A standard: changes need an approved lock update.
+
+stage = "design"
+order = 2
+goal = "Every requirement traces to a check, and every check is covered."
+evidence = ["evidence/{intent}/design.json"]
+checker_kinds = ["human", "deterministic"]
+return_to = "design"
+max_attempts = 3
+escalate_to = "human:product-owner"
+
+[[pass]]
+kind = "trace"
+
+[[pass]]
+kind = "approval"
+min = 1

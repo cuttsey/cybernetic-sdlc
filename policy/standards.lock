@@ -1,0 +1,15 @@
+# steer standards lock. Do not edit by hand: run `python -m steer lock`.
+# last change: Initial standards for the example intent
+# proposed by agent:drafter; approved by human:product-owner
+8e99cea4792b17d09cdc2b636d7c7107b308b1f27a5217e505d037d5e55db930  intents/INT-0001-address-change.toml
+a3a5c9d72081f8ac6830531ca4fb2349bbb505c86731a381d3811ea344e03175  measures/flow.time_to_first_review_hours.toml
+9bcdcee14ea149376ab22c35a11e4b4905d064787d4db4cba1e7a1c6d01497f8  measures/health.escaped_defects.toml
+1d1c69b01063c8ddd17d1d1c0ee5514dc05f135b566c2c1226183da830477bbf  measures/health.p95_latency_ms.toml
+9d7e31ab6af28bc157d34fb7923f486983b8657c098208df0e55547473e1c781  measures/outcome.address_change_contacts.toml
+84ce363509a30a24f70b34b342e6b7cd8ce826af6863a65ab0a804716e220c31  policy/autonomy.toml
+8a8f1c7656ca0ead7b93724f5c23380509e0def92bea52e107521fc68b90883e  stages/build.toml
+4868dbf63c08a4abef0e3155681bef24a75943f6edc9aa21d22c2f5c9183bbad  stages/deploy.toml
+8c9564345077d20877a352b194ab64804d0075d2608622fdaf3f5818ec85eaa2  stages/design.toml
+b05d3938b0a1cad908f18e30fef54e50395b8ae6ad392df4f60540fa7dcc2f26  stages/maintain.toml
+b6a8bb484f2b1bc9e86799bba0e6a5b0c9fa4f915171951cc4fa524e74543d37  stages/plan.toml
+18f32e8890aff5aeabdbba2b0302b002bc99c2a4072620a051e3d2b3ca9a5685  stages/test.toml

@@ -1,0 +1,14 @@
+{
+  "approvals": [
+    "human:product-owner"
+  ],
+  "artefacts": [
+    "intents/INT-0001-address-change.toml"
+  ],
+  "attempts": 1,
+  "checked_by": "human:product-owner",
+  "checker_kind": "human",
+  "intent": "INT-0001",
+  "produced_by": "agent:drafter",
+  "stage": "plan"
+}

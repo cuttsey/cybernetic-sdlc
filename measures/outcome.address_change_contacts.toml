@@ -1,0 +1,13 @@
+# A measure card: what it answers, who owns it, how it is read, and what happens on breach.
+
+id = "outcome.address_change_contacts"
+question = "How many customers contact support to change an address each month?"
+kind = "outcome"
+unit = "contacts per month"
+direction = "lower_better"
+source = "data/readings/outcome.address_change_contacts.csv"
+owner = "human:product-owner"
+cadence = "monthly"
+baseline_points = 12
+on_breach = "Product owner reviews the goal and decides whether to continue, change or stop."
+review_by = "2027-06-30"

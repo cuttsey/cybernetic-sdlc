@@ -1,0 +1,26 @@
+{
+  "artefacts": [
+    "example/acceptance/"
+  ],
+  "attempts": 4,
+  "by_check": {
+    "AC-1": "pass",
+    "AC-2": "pass",
+    "AC-3": "pass",
+    "AC-4": "pass",
+    "C-1": "pass"
+  },
+  "checked_by": "ci:unittest",
+  "checker_kind": "deterministic",
+  "failures": [],
+  "intent": "INT-0001",
+  "metrics": {
+    "acceptance_coverage": 1.0,
+    "tests_failed": 0,
+    "tests_total": 6
+  },
+  "produced_by": "agent:builder",
+  "run_id": "run-9e84a2db43",
+  "source_digest": "b1304f16341501d08ad73ad05f3f59a759b3602ad09bdd945d7b63dbc7524d12",
+  "stage": "test"
+}

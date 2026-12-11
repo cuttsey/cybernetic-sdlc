@@ -1,0 +1,25 @@
+# Exit criteria for this stage. A standard: changes need an approved lock update.
+
+stage = "deploy"
+order = 5
+goal = "Humans approve with evidence, and no flow or health measure is outside its band."
+evidence = ["evidence/{intent}/deploy.json"]
+checker_kinds = ["human"]
+return_to = "test"
+max_attempts = 1
+escalate_to = "human:release-manager"
+
+[[pass]]
+kind = "approval"
+
+[[pass]]
+kind = "metric"
+key = "rollback_rehearsed_days_ago"
+op = "<="
+value = 30
+
+[[pass]]
+kind = "measures"
+kinds = ["flow", "health"]
+max_stop = 0
+max_look = 0

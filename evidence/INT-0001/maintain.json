@@ -1,0 +1,15 @@
+{
+  "approvals": [
+    "human:service-owner"
+  ],
+  "attempts": 1,
+  "checked_by": "human:service-owner",
+  "checker_kind": "human",
+  "intent": "INT-0001",
+  "metrics": {
+    "review_recorded": true
+  },
+  "outcome_review": "Contacts fell from about 4000 to 2850 a month. The goal stays; the target is unchanged.",
+  "produced_by": "agent:monitor",
+  "stage": "maintain"
+}

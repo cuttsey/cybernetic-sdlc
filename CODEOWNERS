@@ -1,0 +1,11 @@
+# Replace the placeholders with your real teams. Pair this with branch protection that
+# requires code owner review, so agents cannot merge changes to the standards.
+/stages/            @your-org/standards-owners
+/measures/          @your-org/standards-owners
+/policy/            @your-org/standards-owners
+/intents/INT-*.toml @your-org/product-owners
+/steer/             @your-org/platform
+/tests/             @your-org/platform
+/.github/           @your-org/platform
+/.claude/           @your-org/platform
+/CLAUDE.md          @your-org/platform

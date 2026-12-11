@@ -1,0 +1,25 @@
+# Exit criteria for this stage. A standard: changes need an approved lock update.
+
+stage = "test"
+order = 4
+goal = "Every acceptance check and constraint passes against the current code."
+evidence = ["evidence/{intent}/test.json"]
+checker_kinds = ["deterministic"]
+return_to = "build"
+max_attempts = 3
+escalate_to = "human:tech-lead"
+
+[[pass]]
+kind = "fresh"
+
+[[pass]]
+kind = "metric"
+key = "tests_failed"
+op = "=="
+value = 0
+
+[[pass]]
+kind = "metric"
+key = "acceptance_coverage"
+op = ">="
+value = 1.0

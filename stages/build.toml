@@ -1,0 +1,19 @@
+# Exit criteria for this stage. A standard: changes need an approved lock update.
+
+stage = "build"
+order = 3
+goal = "The change stays inside the scope the intent allows."
+evidence = ["evidence/{intent}/build.json"]
+checker_kinds = ["deterministic"]
+return_to = "design"
+max_attempts = 3
+escalate_to = "human:tech-lead"
+
+[[pass]]
+kind = "scope"
+
+[[pass]]
+kind = "metric"
+key = "rework_cycles"
+op = "<="
+value = 3

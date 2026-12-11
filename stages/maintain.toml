@@ -1,0 +1,26 @@
+# Exit criteria for this stage. A standard: changes need an approved lock update.
+
+stage = "maintain"
+order = 6
+goal = "The outcome is on target and the learning is recorded."
+evidence = ["evidence/{intent}/maintain.json"]
+checker_kinds = ["human"]
+return_to = "plan"
+max_attempts = 2
+escalate_to = "human:service-owner"
+
+[[pass]]
+kind = "measures"
+max_stop = 0
+max_look = 1
+
+[[pass]]
+kind = "outcome"
+statuses = ["met", "exceeded"]
+allow_not_due = true
+
+[[pass]]
+kind = "metric"
+key = "review_recorded"
+op = "=="
+value = true
