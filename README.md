@@ -99,7 +99,7 @@ example/            the application under steering, and its acceptance tests
 scenarios/          overlays that demonstrate refusal
 templates/          starting points for new intents and measures
 tests/              tests for the engine itself
-.claude/            seven agents, a skill for each stage and one for the whole loop, a hook that blocks agent edits to the standards, and commands
+.claude/            nine agents, a skill for each stage, one for the whole loop and three for going to see, a hook that blocks agent edits to the standards, and commands
 .github/workflows/  CI that runs the same checks
 ```
 

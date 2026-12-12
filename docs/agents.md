@@ -4,7 +4,7 @@ The engine judges a loop. These files perform one. Everything lives under `.clau
 
 ## Shape
 
-One skill per stage, one orchestrating skill, seven agents.
+One skill per stage, one orchestrating skill, three skills for going to see, and nine agents.
 
 | Stage | Skill | Producer | Independent check | Gate decided by |
 | --- | --- | --- | --- | --- |
