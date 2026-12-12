@@ -1,4 +1,4 @@
-.PHONY: trace gaps demo-secondhand test validate checks loop demo demo-scope demo-gaming demo-attempts demo-hidden demo-unmodelled demo-all model chain report
+.PHONY: trace gaps demo-secondhand test validate checks loop demo demo-scope demo-gaming demo-attempts demo-hidden demo-unmodelled demo-all model chain report summary
 
 PY ?= python3
 AS_OF ?= 2026-12-11
@@ -54,3 +54,6 @@ chain:
 
 report:
 	$(STEER) report --intent $(INTENT)
+
+summary:
+	$(STEER) summary --intent $(INTENT)

@@ -15,6 +15,15 @@ sources = [
   "Twelve customer interviews and six colleague call-listening sessions",
 ]
 
+# The customer compass. Name the corner before planning: the outcome is known (fewer chasing contacts)
+# but the method is not, because some people cannot use an online route at all. So this is discovery first.
+[compass]
+vision = "Changing my address is something I do once, in a minute, and then it just works."
+outcome = "People change their address without contacting anyone, and people the online checks defeat are helped quickly."
+customer = "A-1"
+outcome_known = true
+method_known = false
+
 [health]
 # The share of observed demand no circumstance accounts for. Above the first, look. Above the second, stop.
 residual_look = 0.10

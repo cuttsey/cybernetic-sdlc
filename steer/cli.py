@@ -20,7 +20,7 @@ from . import interviews
 from .gates import run_gate, run_loop
 from .measures import evaluate_intent_measures
 from .model import Repo
-from .report import chain_text, decisions_text, markdown_report, measures_text, model_text, outcome_text, table
+from .report import summary_markdown, chain_text, decisions_text, markdown_report, measures_text, model_text, outcome_text, table
 from .scope import git_changed_files, guard, scope_breaches
 from .util import load_toml
 from .validate import validate_intent, validate_repo
@@ -322,6 +322,18 @@ def cmd_report(repo, args) -> int:
     return 0
 
 
+def cmd_summary(repo, args) -> int:
+    iid = resolve_intent(repo, args.intent)
+    intent = repo.intent(iid)
+    text = summary_markdown(repo, intent, run_loop(repo, iid))
+    out = repo.root / "reports" / f"{iid}-summary.md"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(text, encoding="utf-8")
+    print(text)
+    print(f"written to reports/{iid}-summary.md")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="steer", description="Steer AI-assisted delivery by goals, measures and exit criteria.")
     ap.add_argument("--root", help="repository root (default: where steer is installed)")
@@ -405,6 +417,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("stage")
     p.add_argument("--by", required=True, help="the approving person, for example human:research-lead")
     add("report", cmd_report, "write a Markdown report to reports/")
+    add("summary", cmd_summary, "write a one-page plain-English summary to reports/: opportunity brief, success brief, gate decisions, what to learn next")
     return ap
 
 

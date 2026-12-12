@@ -8,6 +8,19 @@ owner = "human:<name>"
 demand = "<csv of observed demand by circumstance: date,circumstance,value>"
 sources = ["<where we know this from: interviews, contact notes, observation, data>"]
 
+# The customer compass. Point it before planning anything.
+# vision: the future we want for the customer, in one sentence, in their words.
+# outcome: what we want to change in what they do or achieve.
+# customer: the served actor we are obsessed with.
+# outcome_known and method_known: only when both are true is the work a recipe (delivery).
+# Anything else is discovery, and discovery is judged by what it learns.
+[compass]
+vision = "<The future we want for the customer, in their words.>"
+outcome = "<What we want to change in what they do or achieve.>"
+customer = "A-1"
+outcome_known = false
+method_known = false
+
 [health]
 residual_look = 0.10
 residual_stop = 0.20

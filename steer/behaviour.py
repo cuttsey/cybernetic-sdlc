@@ -61,6 +61,18 @@ def _strings(value):
             yield from _strings(item)
 
 
+# the customer compass ----------------------------------------------------------
+
+
+def compass_mode(model: dict) -> str:
+    """Name the corner before planning. Only when the outcome and the method are both known is the work a recipe.
+
+    Anywhere else it is discovery, and discovery is judged by what it learns, not by a date.
+    """
+    compass = model.get("compass") or {}
+    return "recipe" if compass.get("outcome_known") is True and compass.get("method_known") is True else "discovery"
+
+
 # validation --------------------------------------------------------------------
 
 
@@ -109,6 +121,22 @@ def validate_model(repo, model: dict, filename: str) -> tuple[list[str], list[st
         errors.append(f"{mid}: at least one served actor (the people the software is for) is required")
     if not any(a.get("kind") == "serving" for a in actors.values()):
         warnings.append(f"{mid}: no serving actor; the people who serve are part of the system too")
+
+    # the customer compass: vision, outcome and customer, and whether the outcome and method are known
+    compass = model.get("compass")
+    if compass is None:
+        text = f"{mid}: no [compass]. Name the vision, the outcome and the customer, and say whether the outcome and the method are known, before planning"
+        (errors if model.get("status") == "accepted" else warnings).append(text)
+    else:
+        for key in ("vision", "outcome"):
+            if not str(compass.get(key, "")).strip():
+                errors.append(f"{mid}: compass.{key} is empty")
+        cust = actors.get(compass.get("customer"))
+        if cust is None or cust.get("kind") != "served":
+            errors.append(f"{mid}: compass.customer must name a served actor in the model")
+        for key in ("outcome_known", "method_known"):
+            if not isinstance(compass.get(key), bool):
+                errors.append(f"{mid}: compass.{key} must be true or false")
 
     # circumstances
     circs = _by_id(model.get("circumstance", []))

@@ -17,6 +17,10 @@ You orchestrate. You do not produce the stage work yourself: each stage has an a
 | deploy | releaser | steer-deploy | a person approves |
 | maintain | monitor | steer-maintain | a person approves |
 
+## Two tracks
+
+The seven stages run as two tracks, as in the dual-track method. **Discovery** works out what to build: understand, plan and design, with the customer compass named first. **Delivery** builds it: build, test and deploy. Discovery runs ahead, so delivery only picks up work that has been through the gates. Maintain closes the loop: what it finds returns to discovery as a ranked list of what to learn next (`python3 -m steer gaps`). Where the compass says the outcome and the method are both known, the work is a recipe and discovery can be short. Anything else is discovery, and it ends when the model is accepted, not on a date. People decide at every gate and agents only propose.
+
 ## For each stage
 
 1. Read `stages/<stage>.toml` for the goal, `max_attempts`, `return_to` and `escalate_to`. These are standards. Never edit them.
@@ -42,4 +46,5 @@ Agents may not write to `models/MOD-*.toml` or `intents/INT-*.toml`. When the re
 
 - Never lower a target, widen a tolerance or loosen a gate to turn a result green. If a standard looks wrong, say so and stop.
 - A stop at understand or maintain usually means the model no longer matches what people do. That is a finding about the model, not a failure of the build.
+- Write for people. At the end of every run give the person the one-page summary from `python3 -m steer summary --intent <id>`: the opportunity brief, the success brief, each gate decision in plain words, and what to learn next.
 - Finish by running `python3 -m steer loop --intent <id>` and reporting which gates advanced, returned or stopped, and who is being asked to act next.

@@ -1,12 +1,12 @@
 # steer standards lock. Do not edit by hand: run `python -m steer lock`.
-# last change: Add the walk, interview and observation rungs: protect interview approvals, let agents write briefs and guides. Example fixture, approval recorded on the author's behalf.
-# proposed by agent:author-session; approved by human:research-lead
+# last change: Add the customer compass (vision, outcome, customer, and whether the outcome and method are known) to the behaviour model, so the loop names discovery or recipe before planning. Example fixture, approval recorded on the author's behalf.
+# proposed by agent:claude; approved by human:research-lead
 ddc0c36f7634e13312478e3ef2cc119a371bd08fccbe1f2799358ae26b8c9d74  intents/INT-0001-address-change.toml
 a3a5c9d72081f8ac6830531ca4fb2349bbb505c86731a381d3811ea344e03175  measures/flow.time_to_first_review_hours.toml
 9bcdcee14ea149376ab22c35a11e4b4905d064787d4db4cba1e7a1c6d01497f8  measures/health.escaped_defects.toml
 1d1c69b01063c8ddd17d1d1c0ee5514dc05f135b566c2c1226183da830477bbf  measures/health.p95_latency_ms.toml
 9d7e31ab6af28bc157d34fb7923f486983b8657c098208df0e55547473e1c781  measures/outcome.address_change_contacts.toml
-7f2588d4eb4b2e2dd197abc8d38586233af2e625a695023196cb549a73cce178  models/MOD-0001-address-change.toml
+94d623820100772a279fb75fbf95159dd516c27dce0e2aa640761c93f4e92415  models/MOD-0001-address-change.toml
 6a8a0e87284faf3b2d5789f8cc10740227ce4c57c18ac3fef55a4e176f2f075a  policy/autonomy.toml
 bf1b04f15a32442a2a90bee73ccf616d7c1d94a0eb8194e9f06847a70d9f8cba  stages/build.toml
 a6dc247e088c8729fd0a00edeaf2a29f76731cfe61979fad927342cba5fbd028  stages/deploy.toml

@@ -1,6 +1,6 @@
 # Cybernetic SDLC
 
-An AI agentic SDLC boilerplate for steering AI-native software delivery by goals, measures and exit criteria, with a full working example. Standard library Python only.
+Adaptive software that powers better customer outcomes. Cybernetic SDLC is a customer-obsessed agentic SDLC boilerplate: AI agents start from a model of the people the software serves, check it against first-hand evidence, and go back to those customers whenever the software misses. It steers delivery by goals, measures and exit criteria, with a full working example. Standard library Python only.
 
 Most AI-assisted delivery set-ups make work faster and then hope. This one starts from the people the software is for. Software exists to support or change what people do, so the steering system must hold a model of those people that is as rich as the situations they are really in. Everything else is worked backwards from that model. It gives the system what it needs to steer itself: a model of the people it serves, a goal it can read, measures with baselines and tolerances, exit criteria that say what evidence is enough, an independent checker, a stop rule, and a way to question the standard itself. It runs on the Python standard library alone. There is nothing to install.
 
@@ -57,6 +57,10 @@ The work then passes through seven stages: understand, plan, design, build, test
 The model is itself judged. Its **residual** is the share of observed demand that no circumstance accounts for. Its **predictions** are set against what happened. Its **attenuations** go stale on their review dates. A model that stops matching reality stops the loop before anything more is built on it.
 
 Measures are judged against their own baseline, using control-chart style rules rather than a fixed number someone guessed. Every flow measure is paired with a guardrail. If the flow measure improves while its guardrail moves the wrong way, the engine reports suspected gaming and stops.
+
+## The dual-track method
+
+The agents follow the same model as the [dual-track method](https://jamieacutt.com/dual-track-method/v2/): discovery runs ahead of delivery, a customer compass is pointed before planning, and every stage produces something a person can read. Each model carries a `[compass]` (vision, outcome, customer, and whether the outcome and method are known). `make summary` writes a one-page plain-English account: opportunity brief, success brief, gate decisions and what to learn next. [docs/dual-track.md](docs/dual-track.md) maps one to the other.
 
 ## The worked example
 
@@ -128,6 +132,7 @@ tests/              tests for the engine itself
 | `lock` and `verify-standards` | Approve and verify changes to the standards |
 | `new model`, `new intent` and `new measure` | Scaffold from templates |
 | `report` | Write a Markdown report to `reports/` |
+| `summary` | Write a one-page plain-English summary to `reports/`: opportunity brief, success brief, gate decisions and what to learn next |
 
 ## Using it for your own work
 

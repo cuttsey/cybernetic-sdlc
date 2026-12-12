@@ -13,12 +13,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from steer import brief, evidence, grounding, interviews, ledger, standards  # noqa: E402
-from steer.behaviour import chain, evaluate_limits, evaluate_model, opportunity, validate_model  # noqa: E402
+from steer.behaviour import chain, compass_mode, evaluate_limits, evaluate_model, opportunity, validate_model  # noqa: E402
 from steer.gates import run_gate, run_loop  # noqa: E402
 from steer.measures import evaluate_measure, evaluate_outcome  # noqa: E402
 from steer.model import Repo  # noqa: E402
 from steer.scope import guard, scope_breaches  # noqa: E402
 from steer.util import matches  # noqa: E402
+from steer.report import summary_markdown  # noqa: E402
 from steer.validate import validate_intent  # noqa: E402
 
 AS_OF = "2026-12-11"
@@ -254,6 +255,46 @@ class BehaviourModel(unittest.TestCase):
 
     def test_the_ledger_has_a_kind_for_changing_the_model(self):
         self.assertIn("model_changed", ledger.KINDS)
+
+
+class Compass(unittest.TestCase):
+    """The customer compass: name the corner before planning, and write it so people can read it."""
+
+    def setUp(self):
+        self.repo = Repo(root=ROOT, as_of=AS_OF)
+        self.model = self.repo.model("MOD-0001")
+
+    def errors(self, fn):
+        import copy
+        data = copy.deepcopy(self.model)
+        fn(data)
+        return validate_model(self.repo, data, "MOD-0001-address-change.toml")[0]
+
+    def test_the_example_is_discovery_because_the_method_is_unknown(self):
+        self.assertEqual(compass_mode(self.model), "discovery")
+
+    def test_only_a_known_outcome_and_a_known_method_make_a_recipe(self):
+        both = {"compass": {"outcome_known": True, "method_known": True}}
+        self.assertEqual(compass_mode(both), "recipe")
+        self.assertEqual(compass_mode({"compass": {"outcome_known": False, "method_known": True}}), "discovery")
+        self.assertEqual(compass_mode({}), "discovery")
+
+    def test_an_accepted_model_without_a_compass_is_rejected(self):
+        self.assertTrue(any("compass" in e for e in self.errors(lambda m: m.pop("compass"))))
+
+    def test_the_customer_must_be_a_served_actor(self):
+        self.assertTrue(any("compass.customer" in e for e in self.errors(lambda m: m["compass"].update(customer="A-2"))))
+
+    def test_known_flags_must_be_true_or_false(self):
+        self.assertTrue(any("outcome_known" in e for e in self.errors(lambda m: m["compass"].update(outcome_known="yes"))))
+
+    def test_the_summary_is_plain_english_and_carries_the_briefs(self):
+        intent = self.repo.intent("INT-0001")
+        text = summary_markdown(self.repo, intent, run_loop(self.repo, "INT-0001"))
+        for heading in ("## Opportunity brief", "## Success brief", "## Gate decisions", "## What to learn next"):
+            self.assertIn(heading, text)
+        self.assertIn(self.model["compass"]["vision"], text)
+        self.assertNotIn("—", text)
 
 
 class Gates(unittest.TestCase):

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from . import grounding
+from .behaviour import chain, compass_mode, evaluate_model
 from .gates import Decision
 from .measures import evaluate_intent_measures
 
@@ -56,6 +58,9 @@ def model_text(model: dict, health: dict, limits: list[dict]) -> str:
         "",
     ]
     rows = [[p["id"], p["circumstance"], f"{p['op']} {p['expected']}", fmt(p["value"]), p["status"].upper(), p["due"]] for p in health["predictions"]]
+    compass = model.get("compass")
+    if compass:
+        lines[2:2] = [f"compass: {compass_mode(model)}. Vision: {compass['vision']}", f"         Outcome: {compass['outcome']}", ""]
     lines.append(table(["prediction", "circumstance", "expected", "read", "result", "due"], rows))
     lines.append("")
     rows = [[i["circumstance"], i["behaviour"], f"{'>=' if i['direction'] == 'higher_better' else '<='} {i['limit']}", fmt(i["value"]), i["date"] or "-", i["status"].upper()] for i in limits]
@@ -116,4 +121,69 @@ def markdown_report(repo, intent: dict, decisions: list[Decision]) -> str:
     for m in evaluated["measures"].values():
         lines.append(f"| {m['id']} | {m['kind']} | {m['state']} | {fmt(m.get('mean'))} | {fmt(m.get('latest'))} |")
     lines += ["", "## Outcome", "", outcome_text(evaluated["outcome"]), ""]
+    return "\n".join(lines)
+
+
+PLAIN = {
+    "advance": "Advance. The evidence is complete.",
+    "return": "Return to {target}.",
+    "stop": "Stop. {target} is asked to decide.",
+}
+
+
+def summary_markdown(repo, intent: dict, decisions: list[Decision]) -> str:
+    """A one-page account in plain English that a person can read without the engine.
+
+    It carries the opportunity brief, the success brief, the gate decisions and the
+    ranked list of what to learn next, so people can follow and challenge the loop.
+    """
+    model = repo.model(intent["model"])
+    health = evaluate_model(repo, model)
+    compass = model.get("compass")
+    actors = {a["id"]: a for a in model.get("actor", [])}
+    evaluated = evaluate_intent_measures(repo, intent)
+    out = intent["outcome"]
+    lines = [f"# {intent['title']}: one-page summary", "", f"As of {repo.as_of}. Owner {intent['owner']}. All figures in this example are synthetic.", ""]
+
+    lines += ["## Opportunity brief", ""]
+    if compass:
+        who = actors.get(compass["customer"], {}).get("name", compass["customer"])
+        lines += [
+            f"**Who it is for:** {who}.",
+            f"**Vision:** {compass['vision']}",
+            f"**Outcome we want:** {compass['outcome']}",
+            "**Where this stands:** " + (
+                "the outcome and the method are both known, so this is a recipe and can go straight to delivery."
+                if compass_mode(model) == "recipe" else
+                f"the outcome is {'known' if compass['outcome_known'] else 'not yet known'} and the method is {'known' if compass['method_known'] else 'not yet known'}, so this is discovery. It is judged by what it learns."
+            ),
+            "",
+        ]
+    else:
+        lines += ["No customer compass has been written for this model yet.", ""]
+    lines += ["**The people, by what is least well served:**", ""]
+    for r in chain(repo, intent):
+        lines.append(f"- {r['situation']} They want: {r['statement']} (opportunity {r['opportunity']}).")
+
+    lines += ["", "## Success brief", "", f"**Purpose:** {intent['purpose']['statement']}",
+              f"**How we will know:** {out['measure']} moves from {out['baseline']} to {out['target']}, and anything from {out['tolerance_low']} to {out['tolerance_high']} counts as on target. Released {out['release_date']}, reviewed {out['review_date']}.",
+              f"**Checked by:** {len(intent.get('acceptance', []))} acceptance checks, each tied to a person it serves. {len(intent.get('constraint', []))} {'constraint' if len(intent.get('constraint', [])) == 1 else 'constraints'} must never be crossed.", ""]
+
+    lines += ["## Gate decisions", ""]
+    for d in decisions:
+        word = PLAIN[d.decision].format(target=d.target)
+        why = "; ".join(d.reasons) if d.reasons else ""
+        lines.append(f"- **{d.stage.capitalize()}.** {word}" + (f" {why}" if why else ""))
+
+    res = health["residual"]
+    share = "unknown" if res["share"] is None else f"{res['share']:.0%}"
+    lines += ["", "## Where the model could be wrong", "",
+              f"The model reads **{health['state']}**. {share} of observed demand fits no circumstance. " +
+              f"Of {len(health['predictions'])} predictions, {sum(1 for p in health['predictions'] if p['status'] == 'hit')} have held, {sum(1 for p in health['predictions'] if p['status'] == 'miss')} have missed and {sum(1 for p in health['predictions'] if p['status'] == 'pending')} are not yet due.", ""]
+
+    lines += ["## What to learn next", "", "Ranked by how much is at stake and how little first-hand evidence exists.", ""]
+    situations = {c["id"]: c["situation"] for c in model.get("circumstance", [])}
+    for i, g in enumerate(grounding.gaps(repo, model), 1):
+        lines.append(f"{i}. {situations.get(g['circumstance'], g['circumstance'])} Next: " + (g["need"] or "covered by first-hand evidence, so nothing more is needed yet.") if True else "")
+    lines.append("")
     return "\n".join(lines)

@@ -19,6 +19,9 @@ Rules you do not bend:
 - Describe circumstances as situations in the person's own words, not demographics. Include the people who serve as well as those served.
 - Every desired outcome gets a behaviour that would show it met, and every circumstance gets a limit, the worst acceptable reading.
 - Write at least one prediction that could be wrong, and list what you merged under attenuation.
+- Draft the `[compass]` with the person: vision, outcome and customer in their words, and whether the outcome and the method are known. Mark one as known only where you can cite evidence for it, and otherwise leave it false. Where either is false the work is discovery.
+- Diverge before you converge. First reframe the problem from the customer's, the regulator's and the operator's side and list the assumptions nobody has tested. Then cluster what the raw material says, with the quotations that support each cluster, and rank. You propose and a person decides.
+- Write for people. Say what you found in plain words, and finish with `python3 -m steer summary --intent <id>` so there is a one-page brief a person can follow without the engine.
 - You may write only to `models/drafts/`. You may not edit `models/MOD-*.toml`, accept your own draft, or check your own work. A person accepts a model.
 
 Start with `python3 -m steer new model MOD-XXXX short-slug`, fill it in, then run `python3 -m steer validate --file <draft>` and `python3 -m steer trace --model <id>` until both are clean. Finish by recording your work with `python3 -m steer evidence understand --intent <id> --by agent:researcher --artefact <draft path>` and report what rests on which grade of evidence, what is missing, and where a person should go and see first.
