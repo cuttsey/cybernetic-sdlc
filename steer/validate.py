@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from .behaviour import validate_intent_against_model, validate_model
 from .util import load_json, load_toml
 
 KINDS = {"outcome", "flow", "health"}
@@ -80,6 +81,9 @@ def validate_intent(repo, intent: dict) -> list[str]:
         problems.append(f"{iid}: scope.allow is empty, so no agent may change anything")
     if not intent.get("checks", {}).get("sources"):
         problems.append(f"{iid}: checks.sources is empty, so test evidence cannot be tied to the code")
+
+    # the ladder starts with people: trace back to the behaviour model
+    problems += validate_intent_against_model(repo, intent)
 
     # measures
     listed = intent.get("measures", [])
@@ -162,6 +166,16 @@ def validate_repo(repo) -> tuple[list[str], list[str]]:
         if data.get("status") == "closed":
             continue
         errors += validate_intent(repo, data)
+
+    model_ids = set()
+    for path in repo.model_files():
+        data = load_toml(path)
+        if data.get("id") in model_ids:
+            errors.append(f"duplicate model id {data.get('id')}")
+        model_ids.add(data.get("id"))
+        e, w = validate_model(repo, data, path.name)
+        errors += e
+        warnings += w
 
     for path in sorted((repo.root / "measures").glob("*.toml")):
         e, w = validate_measure_card(repo, load_toml(path), path.name)

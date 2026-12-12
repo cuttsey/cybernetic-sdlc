@@ -1,7 +1,7 @@
 # Exit criteria for this stage. A standard: changes need an approved lock update.
 
 stage = "test"
-order = 4
+order = 5
 goal = "Every acceptance check and constraint passes against the current code."
 evidence = ["evidence/{intent}/test.json"]
 checker_kinds = ["deterministic"]

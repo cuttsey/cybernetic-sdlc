@@ -2,6 +2,7 @@
 # requires code owner review, so agents cannot merge changes to the standards.
 /stages/            @your-org/standards-owners
 /measures/          @your-org/standards-owners
+/models/MOD-*.toml  @your-org/research-leads
 /policy/            @your-org/standards-owners
 /intents/INT-*.toml @your-org/product-owners
 /steer/             @your-org/platform

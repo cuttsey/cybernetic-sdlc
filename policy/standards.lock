@@ -1,15 +1,17 @@
 # steer standards lock. Do not edit by hand: run `python -m steer lock`.
-# last change: Initial standards for the example intent
-# proposed by agent:drafter; approved by human:product-owner
-8e99cea4792b17d09cdc2b636d7c7107b308b1f27a5217e505d037d5e55db930  intents/INT-0001-address-change.toml
+# last change: Add the walk, interview and observation rungs: protect interview approvals, let agents write briefs and guides. Example fixture, approval recorded on the author's behalf.
+# proposed by agent:author-session; approved by human:research-lead
+ddc0c36f7634e13312478e3ef2cc119a371bd08fccbe1f2799358ae26b8c9d74  intents/INT-0001-address-change.toml
 a3a5c9d72081f8ac6830531ca4fb2349bbb505c86731a381d3811ea344e03175  measures/flow.time_to_first_review_hours.toml
 9bcdcee14ea149376ab22c35a11e4b4905d064787d4db4cba1e7a1c6d01497f8  measures/health.escaped_defects.toml
 1d1c69b01063c8ddd17d1d1c0ee5514dc05f135b566c2c1226183da830477bbf  measures/health.p95_latency_ms.toml
 9d7e31ab6af28bc157d34fb7923f486983b8657c098208df0e55547473e1c781  measures/outcome.address_change_contacts.toml
-84ce363509a30a24f70b34b342e6b7cd8ce826af6863a65ab0a804716e220c31  policy/autonomy.toml
-8a8f1c7656ca0ead7b93724f5c23380509e0def92bea52e107521fc68b90883e  stages/build.toml
-4868dbf63c08a4abef0e3155681bef24a75943f6edc9aa21d22c2f5c9183bbad  stages/deploy.toml
-8c9564345077d20877a352b194ab64804d0075d2608622fdaf3f5818ec85eaa2  stages/design.toml
-b05d3938b0a1cad908f18e30fef54e50395b8ae6ad392df4f60540fa7dcc2f26  stages/maintain.toml
-b6a8bb484f2b1bc9e86799bba0e6a5b0c9fa4f915171951cc4fa524e74543d37  stages/plan.toml
-18f32e8890aff5aeabdbba2b0302b002bc99c2a4072620a051e3d2b3ca9a5685  stages/test.toml
+7f2588d4eb4b2e2dd197abc8d38586233af2e625a695023196cb549a73cce178  models/MOD-0001-address-change.toml
+6a8a0e87284faf3b2d5789f8cc10740227ce4c57c18ac3fef55a4e176f2f075a  policy/autonomy.toml
+bf1b04f15a32442a2a90bee73ccf616d7c1d94a0eb8194e9f06847a70d9f8cba  stages/build.toml
+a6dc247e088c8729fd0a00edeaf2a29f76731cfe61979fad927342cba5fbd028  stages/deploy.toml
+b00dc796af98411f1bdfddf2f633ba66775fc1bbed5529c0430406afb2c37ba3  stages/design.toml
+e166b67506881a08927533db6e5b1960841004b2d0911882aa9867bfde6a5090  stages/maintain.toml
+29aced2fa68230708247b0bcbc9838936ae1b11b975b053fdcd0010eb9d2b8f9  stages/plan.toml
+c647c0eed5be8d18bf43f34e349576894c52808b31d5b3bc2368866c6346b92f  stages/test.toml
+1adda3be539e569b0559a276567c56d77f59d7a284e6c2c768355c7d24819706  stages/understand.toml

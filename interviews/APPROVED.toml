@@ -1,0 +1,7 @@
+# Interview guides a person has approved, tied to their hash. Written only by `steer interview approve`.
+
+[[approval]]
+path = "interviews/guides/lost-phone-checks.md"
+sha256 = "47fcdeeb1451472edf89abb73df8c16b605f500cb9851026364b04cf580f91e6"
+approved_by = "human:research-lead"
+date = "2026-12-11"

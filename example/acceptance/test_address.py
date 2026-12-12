@@ -7,7 +7,7 @@ The steer engine reads those ids to measure acceptance coverage.
 import json
 import unittest
 
-from app.address import Session, change_address, normalise_postcode
+from app.address import Session, change_address, normalise_postcode, offer_route, redirect_pending
 
 
 class AddressChangeTests(unittest.TestCase):
@@ -46,6 +46,24 @@ class AddressChangeTests(unittest.TestCase):
             change_address(self.profile, Session("cust-1001", False), self.new, self.audit)
         self.assertEqual(self.profile["address"]["postcode"], "AB1 2CD")
         self.assertEqual(self.audit, [])
+
+    def test_AC5_a_customer_who_fails_the_checks_is_offered_an_assisted_route(self):
+        requests: list = []
+        offer = offer_route(Session("cust-1001", False), requests)
+        self.assertEqual(offer["route"], "assisted")
+        self.assertEqual(len(requests), 1)
+        self.assertNotIn("cust-1001", json.dumps(requests))
+        self.assertEqual(self.profile["address"]["postcode"], "AB1 2CD")
+        self.assertEqual(offer_route(self.session, requests)["route"], "self_service")
+        self.assertEqual(len(requests), 1)
+
+    def test_AC6_items_already_due_follow_the_customer_to_the_new_address(self):
+        pending = [{"id": "stmt-1", "status": "due", "address": self.profile["address"]},
+                   {"id": "stmt-2", "status": "sent", "address": self.profile["address"]}]
+        moved = redirect_pending(pending, self.new)
+        self.assertEqual(moved[0]["address"], self.new)
+        self.assertEqual(moved[1]["address"], self.profile["address"])
+        self.assertEqual(pending[0]["address"], self.profile["address"])
 
     def test_C1_audit_log_holds_no_personal_data(self):
         change_address(self.profile, self.session, self.new, self.audit)

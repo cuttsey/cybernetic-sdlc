@@ -1,4 +1,5 @@
-# The goal ladder for one piece of work: purpose, outcome, acceptance, constraint.
+# The goal ladder for one piece of work, worked backwards from people:
+#   what they want (in the model) -> the behaviour that shows it -> the outcome reading -> acceptance and constraint.
 # This file is a standard. Agents may propose changes under intents/drafts/ but may not edit it.
 
 id = "INT-0001"
@@ -6,6 +7,9 @@ title = "Self-service address change"
 status = "accepted"
 owner = "human:product-owner"
 risk_class = "medium"
+
+# The behaviour model this work is steered by. Nothing below stands without it.
+model = "MOD-0001"
 
 # Three to five readings that steer this work. One outcome, at least one health guardrail,
 # and every flow reading is paired with a guardrail.
@@ -17,11 +21,16 @@ measures = [
 ]
 
 [purpose]
-# Rung 1. One sentence, in the customer's words, with no numbers in it.
-statement = "A customer can change their address without contacting support."
+# Rung 1. One sentence, in the customer's words, with no numbers.
+statement = "A customer can change their address without chasing anyone, and one who cannot use the online route is helped quickly."
+# The desired outcomes in the model that this work is for. Every one needs a check below.
+serves = ["DO-1", "DO-2", "DO-3", "DO-4"]
 
 [outcome]
-# Rung 2. A reading, a baseline, a target, a tolerance and a date. The numbers are synthetic.
+# Rung 2. The reading of one behaviour in the model, with a baseline, a target, a tolerance and a date.
+# Each circumstance also has its own limit in the model, so that this total cannot hide a group.
+# The numbers are synthetic.
+behaviour = "B-1"
 measure = "outcome.address_change_contacts"
 baseline = 4000
 target = 2800
@@ -31,26 +40,42 @@ release_date = "2026-09-01"
 review_date = "2026-11-01"
 
 # Rung 3. Acceptance: checks a machine can run. Each id appears in a test name, for example test_AC1_...
+# Every check says whose desired outcome it serves, or whom it protects.
 [[acceptance]]
 id = "AC-1"
 description = "A valid UK postcode is accepted and stored in its standard form."
+serves = ["DO-1"]
 
 [[acceptance]]
 id = "AC-2"
 description = "An invalid postcode, or a missing address line or town, is rejected and nothing is changed."
+serves = ["DO-1"]
 
 [[acceptance]]
 id = "AC-3"
 description = "Every successful change writes an audit entry naming the fields that changed."
+serves = ["DO-4"]
 
 [[acceptance]]
 id = "AC-4"
 description = "A session that has not been verified cannot change an address."
+protects = ["A-1"]
+
+[[acceptance]]
+id = "AC-5"
+description = "A session that fails the checks is offered an assisted route and a callback request is queued."
+serves = ["DO-3"]
+
+[[acceptance]]
+id = "AC-6"
+description = "Items already due for dispatch follow the customer to the new address."
+serves = ["DO-2"]
 
 # Rung 4. Constraint: what must never happen, whatever the target says.
 [[constraint]]
 id = "C-1"
 description = "The audit log never holds an address value or a customer identifier."
+protects = ["A-1"]
 
 [scope]
 # What an agent may change for this intent. Everything else is out of scope.

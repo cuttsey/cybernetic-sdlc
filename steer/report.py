@@ -46,6 +46,38 @@ def outcome_text(out: dict) -> str:
     )
 
 
+def model_text(model: dict, health: dict, limits: list[dict]) -> str:
+    res = health["residual"]
+    share = "-" if res["share"] is None else f"{res['share']:.0%}"
+    lines = [
+        f"{model['id']}: {model['title']}  [{health['state'].upper()}]",
+        f"variety: {health['variety']['distinguished']} circumstances distinguished, {health['variety']['merged']} merged on purpose, "
+        f"{share} of demand on {res['date']} unaccounted for",
+        "",
+    ]
+    rows = [[p["id"], p["circumstance"], f"{p['op']} {p['expected']}", fmt(p["value"]), p["status"].upper(), p["due"]] for p in health["predictions"]]
+    lines.append(table(["prediction", "circumstance", "expected", "read", "result", "due"], rows))
+    lines.append("")
+    rows = [[i["circumstance"], i["behaviour"], f"{'>=' if i['direction'] == 'higher_better' else '<='} {i['limit']}", fmt(i["value"]), i["date"] or "-", i["status"].upper()] for i in limits]
+    lines.append(table(["circumstance", "behaviour", "limit", "latest", "date", "status"], rows))
+    for reason in health["reasons"]:
+        lines.append(f"  {reason}")
+    return "\n".join(lines)
+
+
+def chain_text(intent: dict, rows: list[dict]) -> str:
+    out = [f"{intent['id']}: {intent['title']}", "worked backwards from what people want, most underserved first", ""]
+    for r in rows:
+        out.append(f"{r['id']}  opportunity {r['opportunity']} (importance {r['importance']}, satisfaction {r['satisfaction']})")
+        out.append(f"    who        {r['actor']}, in {r['circumstance']}: {r['situation']}")
+        out.append(f"    wants      {r['statement']}")
+        out.append(f"    shown by   {', '.join(r['behaviours']) or 'NOTHING'}")
+        out.append(f"    checked by {', '.join(r['checks']) or 'NOTHING'}")
+        out.append("")
+    out.append(f"outcome measure: {intent['outcome']['measure']}, the reading of behaviour {intent['outcome']['behaviour']}")
+    return "\n".join(out)
+
+
 def decisions_text(decisions: list[Decision]) -> str:
     rows = []
     for d in decisions:
@@ -68,6 +100,8 @@ def markdown_report(repo, intent: dict, decisions: list[Decision]) -> str:
         f"As of {repo.as_of}. Owner {intent['owner']}. Risk class {intent['risk_class']}.",
         "",
         f"Purpose: {intent['purpose']['statement']}",
+        "",
+        f"Behaviour model: {intent['model']}, serving {', '.join(intent['purpose']['serves'])}.",
         "",
         "## Stage decisions",
         "",

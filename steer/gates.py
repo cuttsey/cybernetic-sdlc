@@ -14,6 +14,7 @@ from __future__ import annotations
 import operator
 from dataclasses import dataclass, field
 
+from .behaviour import evaluate_limits, evaluate_model
 from .measures import evaluate_intent_measures
 from .scope import scope_breaches
 from .util import digest_files
@@ -142,7 +143,54 @@ def _outcome(repo, intent, ev, p):
     return True, f"outcome {out['status']}: {out['value']} against target {out['target']}", "return"
 
 
+def _model(repo, intent, ev, p):
+    """The behaviour model must be accepted and must still account for what people do."""
+    model = repo.model(intent["model"])
+    if model.get("status") != "accepted":
+        return False, f"model {model['id']} is {model.get('status')}, not accepted", "return"
+    health = evaluate_model(repo, model)
+    if health["state"] == "stop":
+        return False, "model in stop: " + "; ".join(health["reasons"]), "stop"
+    if health["state"] == "look":
+        return False, "model needs a look: " + "; ".join(health["reasons"]), "return"
+    share = health["residual"]["share"] or 0.0
+    return True, (
+        f"model {model['id']}: {health['variety']['distinguished']} circumstances, {share:.0%} of demand unaccounted for, "
+        f"{health['hits']} of {health['resolved']} predictions held"
+    ), "return"
+
+
+def _grounded(repo, intent, ev, p):
+    """The model must rest on first-hand evidence, with quotations that really are in the raw material."""
+    from . import grounding
+    model = repo.model(intent["model"])
+    ok, reasons, a = grounding.check(repo, model)
+    if not ok:
+        return False, "model is not grounded: " + "; ".join(reasons), "return"
+    solid = sum(1 for r in a["rows"] if r["first_hand_fresh"] >= 1)
+    return True, f"grounded: {solid} of {len(a['rows'])} circumstances on fresh first-hand evidence, {len(a['observed'])} observation(s) by a person", "return"
+
+
+def _limits(repo, intent, ev, p):
+    """No circumstance may be beyond its limit, even when the headline outcome is met."""
+    model = repo.model(intent["model"])
+    items = evaluate_limits(repo, model)
+    bad = [i for i in items if i["status"] != "ok"]
+    if bad:
+        detail = "; ".join(
+            f"{i['circumstance']} reads {i['value']} against a limit of {i['limit']}" if i["value"] is not None
+            else f"{i['circumstance']} has no reading" for i in bad
+        )
+        out = evaluate_intent_measures(repo, intent)["outcome"]
+        note = f" (the headline outcome reads {out['status']}, so an average is hiding this)" if out and out["status"] in ("met", "exceeded") else ""
+        return False, f"{len(bad)} circumstance(s) beyond their limit: {detail}{note}", "return"
+    return True, f"all {len(items)} circumstances inside their limits", "return"
+
+
 KINDS = {
+    "model": _model,
+    "grounded": _grounded,
+    "limits": _limits,
     "intent_complete": _intent_complete,
     "baselines": _baselines,
     "approval": _approval,

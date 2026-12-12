@@ -1,0 +1,9 @@
+SYNTHETIC EXAMPLE. Invented for the demonstration. Not a real customer. Moderated by an AI interviewer.
+Interview 14, recorded 2026-12-02, participant consented, moderator agent:interviewer.
+
+Moderator: Tell me about the last time you could not get through the online checks. Where were you and what happened first?
+Participant: I was at work and my phone had died completely. I tried the app and it wanted a code and the code went to the phone, so I rang the number on the back of my card.
+Moderator: What did you do next?
+Participant: I rang three times before anyone could help because the code kept going to my old number, and each person asked for the code.
+Moderator: What was the hardest part of that?
+Participant: Nobody could say what I should do instead of the code.

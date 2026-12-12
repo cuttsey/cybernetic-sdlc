@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime
 from pathlib import Path
 
+from .behaviour import read_rows
 from .util import load_json, load_toml, read_series
 
 
@@ -45,6 +46,22 @@ class Repo:
                 data["_path"] = path.relative_to(self.root).as_posix()
                 return data
         raise KeyError(f"No intent with id {intent_id}")
+
+    # behaviour models -----------------------------------------------------
+    def model_files(self) -> list[Path]:
+        return sorted((self.root / "models").glob("MOD-*.toml"))
+
+    def model(self, model_id: str) -> dict:
+        for path in self.model_files():
+            data = load_toml(path)
+            if data.get("id") == model_id:
+                return data
+        raise KeyError(f"No behaviour model with id {model_id}")
+
+    def rows(self, rel) -> list[tuple[str, str, float]]:
+        """Readings by circumstance: (date, circumstance, value)."""
+        path = self.path(rel)
+        return read_rows(path) if path.exists() else []
 
     # measures -------------------------------------------------------------
     def measure_card(self, measure_id: str) -> dict:

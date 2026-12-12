@@ -51,3 +51,21 @@ def change_address(profile: dict, session: Session, new_address: dict, audit: li
     changed = sorted(k for k in updated_address if updated_address[k] != old_address.get(k))
     audit.append({"event": "address_changed", "customer": _pseudonym(session.customer_id), "fields": changed})
     return {**profile, "address": updated_address}
+
+
+def offer_route(session: Session, requests: list) -> dict:
+    """Say how this person can finish the change, and never leave them at a dead end.
+
+    A verified session continues online. One that fails the checks is offered an
+    assisted route and a callback request is queued, so the checks protect the account
+    without locking the customer out.
+    """
+    if session.verified:
+        return {"route": "self_service"}
+    requests.append({"customer": _pseudonym(session.customer_id), "reason": "verification_failed", "callback_within_hours": 4})
+    return {"route": "assisted", "callback_within_hours": 4}
+
+
+def redirect_pending(pending: list[dict], address: dict) -> list[dict]:
+    """Send anything already due for dispatch to the new address, so post stops going to the old one."""
+    return [{**item, "address": dict(address)} if item.get("status") == "due" else dict(item) for item in pending]

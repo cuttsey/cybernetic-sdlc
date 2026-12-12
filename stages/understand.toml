@@ -1,0 +1,22 @@
+# Exit criteria for this stage. A standard: changes need an approved lock update.
+# The loop starts with people. Nothing is planned until we can say who it is for, in what
+# circumstances, what they want, and what we expect to change in what they do.
+
+stage = "understand"
+order = 1
+goal = "The people, their circumstances and what they want are modelled well enough to steer by."
+evidence = ["evidence/{intent}/understand.json"]
+checker_kinds = ["human"]
+return_to = "understand"
+max_attempts = 3
+escalate_to = "human:research-lead"
+
+[[pass]]
+kind = "model"
+
+[[pass]]
+kind = "grounded"
+
+[[pass]]
+kind = "approval"
+min = 1

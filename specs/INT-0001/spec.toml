@@ -24,6 +24,16 @@ text = "Only a verified session may change an address."
 covers = ["AC-4"]
 
 [[requirement]]
+id = "REQ-6"
+text = "A session that fails the checks is offered an assisted route and a callback request is queued, with no raw customer identifier in it."
+covers = ["AC-5"]
+
+[[requirement]]
+id = "REQ-7"
+text = "Anything already due for dispatch is sent to the new address once the change is made."
+covers = ["AC-6"]
+
+[[requirement]]
 id = "REQ-5"
 text = "No address value and no raw customer identifier may appear in the audit log."
 covers = ["C-1"]

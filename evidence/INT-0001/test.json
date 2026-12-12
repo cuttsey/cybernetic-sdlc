@@ -8,6 +8,8 @@
     "AC-2": "pass",
     "AC-3": "pass",
     "AC-4": "pass",
+    "AC-5": "pass",
+    "AC-6": "pass",
     "C-1": "pass"
   },
   "checked_by": "ci:unittest",
@@ -17,10 +19,10 @@
   "metrics": {
     "acceptance_coverage": 1.0,
     "tests_failed": 0,
-    "tests_total": 6
+    "tests_total": 8
   },
   "produced_by": "agent:builder",
-  "run_id": "run-9e84a2db43",
-  "source_digest": "b1304f16341501d08ad73ad05f3f59a759b3602ad09bdd945d7b63dbc7524d12",
+  "run_id": "run-e3adcc6f50",
+  "source_digest": "9d0b251921bd83bf4be833fd53e761d1b047eb0cf7730d590d13a3cdb8be7703",
   "stage": "test"
 }

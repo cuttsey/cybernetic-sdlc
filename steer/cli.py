@@ -11,11 +11,16 @@ from pathlib import Path
 
 from . import ledger as ledger_mod
 from . import standards
+from .behaviour import chain, evaluate_limits, evaluate_model, validate_model
 from .checks import run_checks
+from . import evidence as evidence_mod
+from . import brief as brief_mod
+from . import grounding
+from . import interviews
 from .gates import run_gate, run_loop
 from .measures import evaluate_intent_measures
 from .model import Repo
-from .report import decisions_text, markdown_report, measures_text, outcome_text, table
+from .report import chain_text, decisions_text, markdown_report, measures_text, model_text, outcome_text, table
 from .scope import git_changed_files, guard, scope_breaches
 from .util import load_toml
 from .validate import validate_intent, validate_repo
@@ -36,7 +41,13 @@ def resolve_intent(repo: Repo, value: str | None) -> str | None:
 
 def cmd_validate(repo, args) -> int:
     if args.file:
-        problems = validate_intent(repo, load_toml(args.file))
+        data = load_toml(args.file)
+        if str(data.get("id", "")).startswith("MOD-"):
+            problems, warnings = validate_model(repo, data, Path(args.file).name)
+            for w in warnings:
+                print(f"warning: {w}")
+        else:
+            problems = validate_intent(repo, data)
         for p in problems:
             print(f"error: {p}")
         print("draft is complete" if not problems else f"{len(problems)} problem(s) in the draft")
@@ -48,6 +59,20 @@ def cmd_validate(repo, args) -> int:
         print(f"error: {e}")
     print("valid" if not errors else f"{len(errors)} error(s)")
     return 1 if errors else 0
+
+
+def cmd_model(repo, args) -> int:
+    intent = repo.intent(resolve_intent(repo, args.intent))
+    model = repo.model(intent["model"])
+    health = evaluate_model(repo, model)
+    print(model_text(model, health, evaluate_limits(repo, model)))
+    return 2 if health["state"] == "stop" else 0
+
+
+def cmd_chain(repo, args) -> int:
+    intent = repo.intent(resolve_intent(repo, args.intent))
+    print(chain_text(intent, chain(repo, intent)))
+    return 0
 
 
 def cmd_measures(repo, args) -> int:
@@ -151,17 +176,138 @@ def cmd_lock(repo, args) -> int:
 
 def cmd_new(repo, args) -> int:
     template = repo.root / "templates" / f"{args.what}.toml"
-    text = template.read_text(encoding="utf-8").replace("INT-0000", args.id)
-    folder = repo.root / ("intents/drafts" if args.what == "intent" else "measures")
-    target = folder / (f"{args.id}-{args.slug}.toml" if args.what == "intent" else f"{args.id}.toml")
+    text = template.read_text(encoding="utf-8").replace("INT-0000", args.id).replace("MOD-0000", args.id)
+    folder = repo.root / {"intent": "intents/drafts", "model": "models/drafts", "measure": "measures"}[args.what]
+    target = folder / (f"{args.id}.toml" if args.what == "measure" else f"{args.id}-{args.slug}.toml")
     folder.mkdir(parents=True, exist_ok=True)
     if target.exists():
         print(f"error: {target.relative_to(repo.root)} already exists")
         return 1
     target.write_text(text, encoding="utf-8")
     print(f"created {target.relative_to(repo.root)}")
-    if args.what == "intent":
+    if args.what in ("intent", "model"):
         print("fill it in, then check it with: python -m steer validate --file " + str(target.relative_to(repo.root)))
+    return 0
+
+
+def cmd_evidence(repo, args) -> int:
+    iid = resolve_intent(repo, args.intent)
+    try:
+        metrics = evidence_mod.parse_metrics(args.metric)
+    except ValueError as err:
+        print(f"error: {err}")
+        return 1
+    touched = args.touched
+    if touched is None and args.from_git:
+        touched = git_changed_files(repo.root, args.from_git)
+    ev, problems = evidence_mod.write_evidence(repo, iid, args.stage, args.by, args.artefact or [], metrics, touched, args.attempt)
+    if problems:
+        print("evidence not written:")
+        for p in problems:
+            print(f"  - {p}")
+        return 1
+    print(f"evidence written to evidence/{iid}/{args.stage}.json (attempt {ev['attempts']}, produced by {ev['produced_by']})")
+    return 0
+
+
+def cmd_approve(repo, args) -> int:
+    iid = resolve_intent(repo, args.intent)
+    ev, problems = evidence_mod.approve(repo, iid, args.stage, args.by)
+    if problems:
+        print("approval not recorded:")
+        for p in problems:
+            print(f"  - {p}")
+        return 1
+    print(f"{args.by} approved the {args.stage} gate for {iid}; approvals now: {', '.join(ev['approvals'])}")
+    return 0
+
+
+def _model_for(repo, args):
+    if getattr(args, "model", None):
+        return repo.model(args.model)
+    iid = resolve_intent(repo, args.intent)
+    if iid:
+        return repo.model(repo.intent(iid)["model"])
+    return load_toml(repo.model_files()[0])
+
+
+def cmd_raw(repo, args) -> int:
+    if args.action == "verify":
+        problems = grounding.verify_raw(repo)
+        for p in problems:
+            print(f"  - {p}")
+        print("raw store intact" if not problems else f"{len(problems)} problem(s)")
+        return 1 if problems else 0
+    for need in ("kind", "file", "source", "captured"):
+        if not getattr(args, need):
+            print(f"error: raw add needs {need}")
+            return 1
+    try:
+        rid = grounding.add_raw(repo, args.kind, Path(args.file), args.source, args.captured, args.privacy, args.by, args.observed_by,
+                                 args.consent_ref, args.moderator, args.guide, args.attach)
+    except ValueError as err:
+        print(f"error: {err}")
+        return 1
+    print(f"added {rid} ({args.kind}, graded {grounding.KIND_GRADE[args.kind]}). Cite it from the model with an [[evidence]] entry holding a verbatim quotation.")
+    return 0
+
+
+def cmd_trace(repo, args) -> int:
+    model = _model_for(repo, args)
+    ok, reasons, a = grounding.check(repo, model)
+    print(grounding.trace_text(a))
+    for r in reasons:
+        print(f"  - {r}")
+    print("grounded" if ok else "not grounded")
+    return 0 if ok else 1
+
+
+def cmd_gaps(repo, args) -> int:
+    model = _model_for(repo, args)
+    rows = grounding.gaps(repo, model)
+    print(f"{'circ':<7}{'opp':>4}  {'now':<10}{'where to go next'}")
+    for r in rows:
+        print(f"{r['circumstance']:<7}{r['opportunity']:>4}  {r['best']:<10}{r['need'] or 'covered'}")
+    return 0
+
+
+def cmd_brief(repo, args) -> int:
+    model = _model_for(repo, args)
+    try:
+        text = brief_mod.build(repo, model, args.circumstance)
+    except KeyError as err:
+        print(f"error: {err.args[0]}")
+        return 1
+    if args.write:
+        out = repo.root / "observations" / "briefs" / f"BRIEF-{model['id']}-{args.circumstance}.md"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
+        print(f"wrote {out.relative_to(repo.root)}")
+    else:
+        print(text)
+    return 0
+
+
+def cmd_interview(repo, args) -> int:
+    path = repo.root / args.file
+    if args.action == "lint":
+        if not path.exists():
+            print(f"error: {args.file} does not exist")
+            return 1
+        findings = interviews.lint(path.read_text(encoding="utf-8"))
+        for f in findings:
+            where = f"line {f['line']}: " if f["line"] else ""
+            print(f"  {f['severity']}: {where}{f['rule']}: {f['advice']}" + (f"  [{f['text']}]" if f["text"] else ""))
+        errors = [f for f in findings if f["severity"] == "error"]
+        print("guide is clean" if not findings else f"{len(errors)} error(s), {len(findings) - len(errors)} warning(s)")
+        return 1 if errors else 0
+    ok, problems = interviews.approve(repo, args.file, args.by or "")
+    if not ok:
+        print("guide not approved:")
+        for p in problems:
+            print(f"  - {p}")
+        return 1
+    print(f"{args.by} approved {args.file}. Any later change to the guide removes the approval.")
     return 0
 
 
@@ -192,6 +338,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = add("validate", cmd_validate, "check intents, measure cards and stage cards", intent=False)
     p.add_argument("--file", help="validate a draft intent file instead of the repository")
+    add("model", cmd_model, "show the health of the behaviour model: residual, predictions, limits")
+    add("chain", cmd_chain, "trace each desired outcome forward to its behaviour, measure and checks")
     add("measures", cmd_measures, "show the state of every measure against its baseline")
     add("outcome", cmd_outcome, "compare the outcome reading with its target")
     p = add("checks", cmd_checks, "run the example acceptance tests and write test evidence")
@@ -216,10 +364,46 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--reason", required=True)
     p.add_argument("--proposed-by", required=True)
     p.add_argument("--approved-by", required=True)
-    p = add("new", cmd_new, "scaffold an intent draft or a measure card", intent=False)
-    p.add_argument("what", choices=["intent", "measure"])
+    p = add("new", cmd_new, "scaffold a behaviour model, an intent draft or a measure card", intent=False)
+    p.add_argument("what", choices=["model", "intent", "measure"])
     p.add_argument("id")
     p.add_argument("slug", nargs="?", default="draft")
+    p = add("raw", cmd_raw, "add to or verify the raw store of first-hand material", intent=False)
+    p.add_argument("action", choices=["add", "verify"])
+    p.add_argument("kind", nargs="?", help="for add: what the material is: " + ", ".join(grounding.KIND_GRADE))
+    p.add_argument("file", nargs="?", help="for add: the file to copy in")
+    p.add_argument("--source", help="where it came from, in words")
+    p.add_argument("--captured", help="the date it was captured, like 2026-11-30")
+    p.add_argument("--privacy", default="consented", help="consented, redacted or no-personal-data")
+    p.add_argument("--by", default="", help="who is adding it")
+    p.add_argument("--observed-by", help="for an observation: the person who made it, human:<name>")
+    p.add_argument("--consent-ref", help="the reference of the consent record, required for consented material")
+    p.add_argument("--moderator", help="who ran an interview, agent:<name> or human:<name>")
+    p.add_argument("--guide", help="for an agent-moderated interview: the approved guide, as a repository path")
+    p.add_argument("--attach", action="append", help="a file that belongs with it, such as a screenshot (repeatable)")
+    p = add("brief", cmd_brief, "prepare an observation brief for a person who is going to see a circumstance")
+    p.add_argument("--model", help="a model id; defaults to the intent's model")
+    p.add_argument("--circumstance", required=True)
+    p.add_argument("--write", action="store_true", help="write to observations/briefs/ instead of printing")
+    p = add("interview", cmd_interview, "lint an interview guide, or record a person's approval of it", intent=False)
+    p.add_argument("action", choices=["lint", "approve"])
+    p.add_argument("file")
+    p.add_argument("--by", help="for approve: the approving person, human:<name>")
+    p = add("trace", cmd_trace, "show how close to real people each circumstance's evidence sits, and check every quotation")
+    p.add_argument("--model", help="a model id; defaults to the intent's model")
+    p = add("gaps", cmd_gaps, "rank where to go and see next")
+    p.add_argument("--model", help="a model id; defaults to the intent's model")
+    p = add("evidence", cmd_evidence, "record the work an agent produced for a stage, for the gate to read")
+    p.add_argument("stage")
+    p.add_argument("--by", required=True, help="the producing agent, for example agent:researcher")
+    p.add_argument("--artefact", action="append", help="a file this stage produced (repeatable)")
+    p.add_argument("--metric", action="append", help="key=value, for example rework_cycles=1 (repeatable)")
+    p.add_argument("--touched", nargs="*", help="files touched, for the build stage")
+    p.add_argument("--from-git", help="take touched files from git changes against this base, for example origin/main")
+    p.add_argument("--attempt", type=int, help="override the attempt number, which otherwise counts up by one")
+    p = add("approve", cmd_approve, "record a person's approval of a gate (Claude Code asks the person first)")
+    p.add_argument("stage")
+    p.add_argument("--by", required=True, help="the approving person, for example human:research-lead")
     add("report", cmd_report, "write a Markdown report to reports/")
     return ap
 

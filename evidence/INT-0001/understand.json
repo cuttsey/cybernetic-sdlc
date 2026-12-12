@@ -1,0 +1,14 @@
+{
+  "approvals": [
+    "human:research-lead"
+  ],
+  "artefacts": [
+    "models/MOD-0001-address-change.toml"
+  ],
+  "attempts": 1,
+  "checked_by": "human:research-lead",
+  "checker_kind": "human",
+  "intent": "INT-0001",
+  "produced_by": "agent:researcher",
+  "stage": "understand"
+}

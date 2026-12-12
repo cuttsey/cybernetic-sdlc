@@ -6,7 +6,7 @@ import collections
 import datetime
 import json
 
-KINDS = ("work_fixed", "rule_added", "standard_changed", "goal_changed")
+KINDS = ("work_fixed", "rule_added", "standard_changed", "goal_changed", "model_changed")
 PATH = "ledger/corrections.jsonl"
 
 

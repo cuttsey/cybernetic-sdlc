@@ -1,0 +1,232 @@
+# A behaviour model: the people the software is for, the circumstances they are in, what they want,
+# what we expect to change in what they do, and what we have chosen not to distinguish.
+# This file is a standard. Agents may propose changes under models/drafts/ but may not edit it.
+# All figures in the example are synthetic.
+
+id = "MOD-0001"
+title = "People changing their address"
+status = "accepted"
+owner = "human:research-lead"
+
+# Where observed demand is counted, by circumstance. Anything the model cannot place is residual.
+demand = "data/readings/model.demand.csv"
+sources = [
+  "Support contact notes, tagged by what the customer was trying to do, September 2025 to October 2026",
+  "Twelve customer interviews and six colleague call-listening sessions",
+]
+
+[health]
+# The share of observed demand no circumstance accounts for. Above the first, look. Above the second, stop.
+residual_look = 0.10
+residual_stop = 0.20
+
+# The people in the system. The people being served and the people serving are both part of it.
+[[actor]]
+id = "A-1"
+kind = "served"
+name = "Customer"
+
+[[actor]]
+id = "A-2"
+kind = "serving"
+name = "Support colleague"
+
+# Circumstances, not demographics. Each is a situation someone is in, described as they would describe it.
+[[circumstance]]
+id = "CIR-1"
+actor = "A-1"
+situation = "I know when I am moving and I want everything to follow me."
+
+[[circumstance]]
+id = "CIR-2"
+actor = "A-1"
+situation = "I have already moved and something important is due at the old address."
+
+[[circumstance]]
+id = "CIR-3"
+actor = "A-1"
+situation = "I cannot get through the online checks, because I have lost my phone or I cannot use the app."
+
+[[circumstance]]
+id = "CIR-4"
+actor = "A-2"
+situation = "A customer is on the phone about an address and I need to see what has already happened."
+watched_by = "B-3"
+
+# What people want, in their words with no numbers. Importance and satisfaction are scored 1 to 10 by
+# the people themselves. The opportunity score (importance plus any shortfall of satisfaction) is
+# computed by the engine, following Ulwick's outcome-driven innovation.
+[[desired_outcome]]
+id = "DO-1"
+circumstance = "CIR-1"
+statement = "My new address is in place everywhere without me having to chase anyone."
+importance = 9
+satisfaction = 4
+source = "interviews, contact notes"
+
+[[desired_outcome]]
+id = "DO-2"
+circumstance = "CIR-2"
+statement = "Nothing important goes to my old address while I sort this out."
+importance = 10
+satisfaction = 3
+source = "interviews, contact notes"
+
+[[desired_outcome]]
+id = "DO-3"
+circumstance = "CIR-3"
+statement = "If the online checks beat me, someone helps me quickly and I am not locked out."
+importance = 9
+satisfaction = 5
+source = "interviews, contact notes"
+
+[[desired_outcome]]
+id = "DO-4"
+circumstance = "CIR-4"
+statement = "When someone rings, I can see what has changed without asking them to repeat it."
+importance = 7
+satisfaction = 4
+source = "call listening"
+
+# Behaviour: what people would do, or stop having to do, if the outcome were met.
+# The measure or reading is how we would see it. A limit is the worst acceptable reading for a
+# circumstance, so that a good average cannot hide a group who are worse off.
+[[behaviour]]
+id = "B-1"
+serves = ["DO-1", "DO-2"]
+target = "People change their address in one sitting, without contacting support."
+measure = "outcome.address_change_contacts"
+
+[[behaviour]]
+id = "B-2"
+serves = ["DO-1", "DO-2", "DO-3"]
+target = "Whatever their circumstance, people finish the change within a week."
+reading = "data/readings/behaviour.change_completed.csv"
+unit = "per cent finishing within 7 days"
+direction = "higher_better"
+limits = { "CIR-1" = 85, "CIR-2" = 80, "CIR-3" = 70 }
+
+[[behaviour]]
+id = "B-3"
+serves = ["DO-4"]
+target = "Colleagues deal with an address call without asking the customer to repeat details."
+reading = "data/readings/behaviour.repeat_requests.csv"
+unit = "per cent of calls where details were asked for again"
+direction = "lower_better"
+limits = { "CIR-4" = 20 }
+
+# Predictions: what this model says will happen. A model that cannot be wrong is not steering anything.
+[[prediction]]
+id = "P-1"
+behaviour = "B-2"
+circumstance = "CIR-1"
+if = "address change completes in one session"
+then = "planned movers finish within a week at least 85 times in 100"
+op = ">="
+value = 85
+due = "2026-11-01"
+
+[[prediction]]
+id = "P-2"
+behaviour = "B-2"
+circumstance = "CIR-2"
+if = "address change completes in one session"
+then = "people who have already moved finish within a week at least 80 times in 100"
+op = ">="
+value = 80
+due = "2026-11-01"
+
+[[prediction]]
+id = "P-3"
+behaviour = "B-2"
+circumstance = "CIR-3"
+if = "an assisted route is offered at the point the checks fail"
+then = "people who fail the checks finish within a week at least 75 times in 100"
+op = ">="
+value = 75
+due = "2026-11-01"
+
+[[prediction]]
+id = "P-4"
+behaviour = "B-3"
+circumstance = "CIR-4"
+if = "the audit entry is shown to colleagues on the call screen"
+then = "details asked for again falls to 20 calls in 100 or fewer"
+op = "<="
+value = 20
+due = "2026-11-01"
+
+# What the team chose not to distinguish. Every merge is a loss of variety, so it has an owner and a review date.
+[[attenuation]]
+id = "ATT-1"
+into = "CIR-1"
+merged = ["moving within the same postcode area", "moving to a different postcode area"]
+reason = "Twelve months of contact and completion data show no difference in what people do."
+decided_by = "human:research-lead"
+review_by = "2027-03-01"
+
+# Where two desired outcomes pull against each other, the decision and who made it.
+[[tradeoff]]
+id = "T-1"
+between = ["DO-1", "DO-3"]
+decision = "Online checks stay mandatory. People who cannot pass them get an assisted route and their own limit, so a lower contact count can never be bought by abandoning them."
+decided_by = "human:product-owner"
+review_by = "2027-03-01"
+
+# How close to real people the model must stay. Go and see for yourself: a claim that rests only on someone
+# else's summary does not count. A circumstance is grounded when something a real person said or did, in raw
+# material not older than max_age_days, backs it. At least one item must be an observation made by a person.
+[grounding]
+min_first_hand_share = 0.75
+min_observed = 1
+max_age_days = 365
+
+# Where each claim comes from. The quotation must appear word for word in the raw file, which the engine checks.
+# The grade comes from the kind of raw material (see raw/INDEX.toml), never from what anyone says about it.
+[[evidence]]
+id = "EV-1"
+raw = "RAW-0001"
+supports = ["CIR-1", "DO-1"]
+quote = "What I wanted was to say it once and have it follow me everywhere."
+
+[[evidence]]
+id = "EV-2"
+raw = "RAW-0002"
+supports = ["CIR-2", "DO-2"]
+quote = "Statement went to old address, now has a letter about a missed payment sitting in the old flat."
+
+[[evidence]]
+id = "EV-3"
+raw = "RAW-0003"
+supports = ["CIR-3", "DO-3"]
+quote = "I just wanted a person to say, ok, we can see it is you."
+
+[[evidence]]
+id = "EV-4"
+raw = "RAW-0004"
+supports = ["CIR-4", "DO-4"]
+quote = "In six of the fourteen calls the colleague asked for details the customer had already given."
+
+[[evidence]]
+id = "EV-5"
+raw = "RAW-0005"
+supports = ["CIR-1"]
+quote = "Most movers plan ahead and expect to update their details once."
+
+[[evidence]]
+id = "EV-6"
+raw = "RAW-0002"
+supports = ["CIR-2"]
+quote = "Moved two weeks ago, changed address online but a pension letter still went to the old flat."
+
+[[evidence]]
+id = "EV-7"
+raw = "RAW-0006"
+supports = ["CIR-4"]
+quote = "The audit entry for the address change is on a second tab that the call screen does not link to."
+
+[[evidence]]
+id = "EV-8"
+raw = "RAW-0007"
+supports = ["CIR-3", "DO-3"]
+quote = "I rang three times before anyone could help because the code kept going to my old number"

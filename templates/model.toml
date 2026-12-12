@@ -1,0 +1,76 @@
+# A behaviour model. Start here, before any intent: who is this for, in what circumstances,
+# what do they want, and what would we see them do if we got it right?
+
+id = "MOD-0000"
+title = "<short title>"
+status = "draft"
+owner = "human:<name>"
+demand = "<csv of observed demand by circumstance: date,circumstance,value>"
+sources = ["<where we know this from: interviews, contact notes, observation, data>"]
+
+[health]
+residual_look = 0.10
+residual_stop = 0.20
+
+[[actor]]
+id = "A-1"
+kind = "served"
+name = "<the people the software is for>"
+
+[[actor]]
+id = "A-2"
+kind = "serving"
+name = "<the people who serve them>"
+
+# Circumstances, not demographics: a situation someone is in, in their words.
+[[circumstance]]
+id = "CIR-1"
+actor = "A-1"
+situation = "<How they would describe where they are.>"
+
+# What they want, in their words, with no numbers. Score importance and satisfaction from 1 to 10.
+[[desired_outcome]]
+id = "DO-1"
+circumstance = "CIR-1"
+statement = "<What they want to be true.>"
+importance = 5
+satisfaction = 5
+source = "<where this comes from>"
+
+# What we would see them do. Give each circumstance a limit: the worst acceptable reading.
+[[behaviour]]
+id = "B-1"
+serves = ["DO-1"]
+target = "<What people do, or stop having to do, when the outcome is met.>"
+reading = "<csv of readings by circumstance: date,circumstance,value>"
+unit = "<unit>"
+direction = "higher_better"
+limits = { "CIR-1" = 0 }
+
+# What the model says will happen. A model that cannot be wrong steers nothing.
+[[prediction]]
+id = "P-1"
+behaviour = "B-1"
+circumstance = "CIR-1"
+if = "<what we change>"
+then = "<what we expect people to do>"
+op = ">="
+value = 0
+due = "2026-01-01"
+
+# What we chose not to distinguish, and who decided.
+# [[attenuation]]
+# id = "ATT-1"
+# into = "CIR-1"
+# merged = ["<what was merged>"]
+# reason = "<why>"
+# decided_by = "human:<name>"
+# review_by = "2026-01-01"
+
+# Where two desired outcomes pull against each other.
+# [[tradeoff]]
+# id = "T-1"
+# between = ["DO-1", "DO-2"]
+# decision = "<what was decided>"
+# decided_by = "human:<name>"
+# review_by = "2026-01-01"

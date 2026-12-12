@@ -1,11 +1,11 @@
 # Exit criteria for this stage. A standard: changes need an approved lock update.
 
 stage = "maintain"
-order = 6
-goal = "The outcome is on target and the learning is recorded."
+order = 7
+goal = "The outcome is on target for every group of people, the model still accounts for what they do, and the learning is recorded."
 evidence = ["evidence/{intent}/maintain.json"]
 checker_kinds = ["human"]
-return_to = "plan"
+return_to = "understand"
 max_attempts = 2
 escalate_to = "human:service-owner"
 
@@ -18,6 +18,12 @@ max_look = 1
 kind = "outcome"
 statuses = ["met", "exceeded"]
 allow_not_due = true
+
+[[pass]]
+kind = "limits"
+
+[[pass]]
+kind = "model"
 
 [[pass]]
 kind = "metric"

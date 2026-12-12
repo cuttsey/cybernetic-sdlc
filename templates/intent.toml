@@ -4,6 +4,9 @@ status = "draft"
 owner = "human:<name>"
 risk_class = "medium"
 
+# The behaviour model this work is steered by. Draft it first: python3 -m steer new model MOD-XXXX slug
+model = "<MOD-id>"
+
 measures = [
   "<outcome measure id>",
   "<flow measure id>",
@@ -12,8 +15,10 @@ measures = [
 
 [purpose]
 statement = "<One sentence, in the customer's words, with no numbers.>"
+serves = ["<DO-id from the model>"]
 
 [outcome]
+behaviour = "<B-id from the model>"
 measure = "<outcome measure id>"
 baseline = 0
 target = 0
@@ -25,10 +30,12 @@ review_date = "2026-03-01"
 [[acceptance]]
 id = "AC-1"
 description = "<A check a machine can run.>"
+serves = ["<DO-id>"]  # or protects = ["<A-id or DO-id>"]
 
 [[constraint]]
 id = "C-1"
 description = "<What must never happen, whatever the target says.>"
+protects = ["<A-id or DO-id>"]
 
 [scope]
 allow = ["<paths an agent may change>", "specs/{intent}/**", "evidence/{intent}/**"]

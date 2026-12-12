@@ -1,4 +1,4 @@
-.PHONY: test validate checks loop demo demo-scope demo-gaming demo-attempts demo-all report
+.PHONY: trace gaps demo-secondhand test validate checks loop demo demo-scope demo-gaming demo-attempts demo-hidden demo-unmodelled demo-all model chain report
 
 PY ?= python3
 AS_OF ?= 2026-12-11
@@ -29,7 +29,28 @@ demo-gaming:
 demo-attempts:
 	-$(STEER) --overlay scenarios/attempts loop --intent $(INTENT); echo "exit code $$?"
 
-demo-all: demo demo-scope demo-gaming demo-attempts
+demo-hidden:
+	-$(STEER) --overlay scenarios/hidden-group loop --intent $(INTENT); echo "exit code $$?"
+
+demo-unmodelled:
+	-$(STEER) --overlay scenarios/unmodelled-demand loop --intent $(INTENT); echo "exit code $$?"
+
+demo-secondhand:
+	-$(STEER) --overlay scenarios/second-hand loop --intent $(INTENT); echo "exit code $$?"
+
+demo-all: demo demo-scope demo-gaming demo-attempts demo-hidden demo-unmodelled demo-secondhand
+
+trace:
+	$(STEER) trace --intent $(INTENT)
+
+gaps:
+	$(STEER) gaps --intent $(INTENT)
+
+model:
+	$(STEER) model --intent $(INTENT)
+
+chain:
+	$(STEER) chain --intent $(INTENT)
 
 report:
 	$(STEER) report --intent $(INTENT)

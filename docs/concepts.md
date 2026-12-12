@@ -1,12 +1,20 @@
 # Concepts
 
+## Start from people
+
+Software exists to support or change what people do. The people it serves and the people who serve them are the system being regulated, and the team is the regulator. Ashby's law says only variety can absorb variety, and Conant and Ashby's good regulator theorem says a regulator must hold a model of what it regulates. So the first question is who the system is for and in which circumstances, and everything else is worked backwards from the answer.
+
+A behaviour model records that. It describes circumstances in the person's own words, what they want in each, the behaviour that would show it being met, and predictions that could turn out wrong. It cannot hold every person, so it attenuates. The rule is that attenuation is a recorded decision with an owner and a review date, and that a residual measures what the model fails to account for. A limit for each circumstance stops a good average from hiding a group who are worse off. When an outcome is missed, the model is the first suspect, which is why the maintain gate returns work to the understand stage.
+
+The model is a standard like any other. It is locked, owned by a human, and changed only with a reason and a different approver, because changing the model can redefine success as easily as changing a target can.
+
 ## Steering needs more than speed
 
 A system that only gets faster without knowing where it is headed will arrive somewhere sooner. To steer, it needs a purpose it can read, a standard to compare against, a way to notice the gap, a way to correct, and a rule for when to stop. This repository makes each of those a file.
 
 ## Three nested loops
 
-- **Outcome loop**, over weeks and months. Did the change move the customer outcome? Owned by `intents/` and `measures/outcome.*`.
+- **Outcome loop**, over weeks and months. Did the change move what people do, for every circumstance in the model? Owned by `models/`, `intents/` and `measures/outcome.*`.
 - **Stage loop**, once per change. Does the evidence meet the exit criteria? Owned by `stages/`.
 - **Agent loop**, once per attempt. Did this try work? Bounded by `max_attempts`.
 
@@ -37,10 +45,13 @@ Low, medium and high risk work require 0, 1 and 2 human approvals. Autonomy rise
 
 ## Learning, and questioning the standard
 
-The ledger records every correction as one of four kinds: **work fixed**, **rule added**, **standard changed**, **goal changed**. If nearly all corrections only fix the work, the system is treating symptoms and the summary says so (this is single loop learning). The standards lock makes changing a target a deliberate, recorded act, approved by a human who is not the proposer. The party being judged may not approve changes to its own standard.
+The ledger records every correction as one of five kinds: **work fixed**, **rule added**, **standard changed**, **goal changed**, **model changed**. If nearly all corrections only fix the work, the system is treating symptoms and the summary says so (this is single loop learning). The standards lock makes changing a target a deliberate, recorded act, approved by a human who is not the proposer. The party being judged may not approve changes to its own standard.
 
 ## Further reading
 
+- Conant, R. C. and Ashby, W. R. (1970). [Every good regulator of a system must be a model of that system](https://doi.org/10.1080/00207727008920220). *International Journal of Systems Science*, 1(2).
+- Ulwick, A. W. (2005). *What customers want: using outcome-driven innovation to create breakthrough products and services.* McGraw-Hill.
+- Torres, T. (2021). *Continuous discovery habits.* Product Talk. See also [opportunity solution trees](https://producttalk.org/opportunity-solution-tree).
 - Wiener, N. (1948). *Cybernetics: or control and communication in the animal and the machine.*
 - Ashby, W. R. (1956). *An introduction to cybernetics.* The law of requisite variety.
 - Beer, S. (1985). *Diagnosing the system for organizations.* The purpose of a system is what it does.

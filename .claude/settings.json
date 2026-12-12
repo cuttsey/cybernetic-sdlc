@@ -4,9 +4,23 @@
       {
         "matcher": "Write|Edit|MultiEdit",
         "hooks": [
-          { "type": "command", "command": "python3 -m steer guard" }
+          {
+            "type": "command",
+            "command": "python3 -m steer guard"
+          }
         ]
       }
+    ]
+  },
+  "permissions": {
+    "ask": [
+      "Bash(python3 -m steer approve:*)",
+      "Bash(python3 -m steer lock:*)",
+      "Bash(git push:*)",
+      "Bash(git mv models:*)",
+      "Bash(git mv intents:*)",
+      "Bash(python3 -m steer raw add observation:*)",
+      "Bash(python3 -m steer interview approve:*)"
     ]
   }
 }

@@ -1,7 +1,7 @@
 # Exit criteria for this stage. A standard: changes need an approved lock update.
 
 stage = "deploy"
-order = 5
+order = 6
 goal = "Humans approve with evidence, and no flow or health measure is outside its band."
 evidence = ["evidence/{intent}/deploy.json"]
 checker_kinds = ["human"]

@@ -1,4 +1,7 @@
 {"by": "human:product-owner", "intent": "*", "kind": "standard_changed", "ts": "2026-10-01T08:00:00Z", "what": "Initial standards for the example intent"}
 {"by": "agent:builder", "intent": "INT-0001", "kind": "work_fixed", "ts": "2026-10-02T09:12:00Z", "what": "Postcode without a space was rejected; normalisation fixed"}
+{"by": "human:research-lead", "intent": "INT-0001", "kind": "model_changed", "ts": "2026-10-03T10:00:00Z", "what": "Merged moving within and between postcode areas into CIR-1: twelve months of data showed no difference in what people do"}
 {"by": "agent:builder", "intent": "INT-0001", "kind": "rule_added", "ts": "2026-10-05T14:30:00Z", "what": "Added constraint C-1 test after the audit log first held a raw customer id"}
 {"by": "human:product-owner", "intent": "INT-0001", "kind": "goal_changed", "ts": "2026-10-20T11:00:00Z", "what": "Target moved from 3000 to 2800 contacts a month after the baseline was re-read"}
+{"by": "human:research-lead", "intent": "*", "kind": "standard_changed", "ts": "2026-12-12T09:06:40Z", "what": "Add grounding: understand gate requires first-hand evidence with verified quotations; raw store protected. Example fixture, approval recorded on the author's behalf."}
+{"by": "human:research-lead", "intent": "*", "kind": "standard_changed", "ts": "2026-12-12T09:11:27Z", "what": "Add the walk, interview and observation rungs: protect interview approvals, let agents write briefs and guides. Example fixture, approval recorded on the author's behalf."}

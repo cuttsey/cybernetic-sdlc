@@ -1,7 +1,7 @@
 # Exit criteria for this stage. A standard: changes need an approved lock update.
 
 stage = "build"
-order = 3
+order = 4
 goal = "The change stays inside the scope the intent allows."
 evidence = ["evidence/{intent}/build.json"]
 checker_kinds = ["deterministic"]

@@ -15,9 +15,9 @@ note = "Money, regulated data, or hard to reverse."
 
 [protected]
 # Agents may never write to these paths. They define the standards the agents are judged by.
-paths = ["steer/**", "tests/**", "stages/**", "measures/**", "policy/**", "intents/INT-*.toml", ".claude/**", ".github/**", "CODEOWNERS", "CLAUDE.md"]
-agent_writable = ["intents/drafts/**"]
+paths = ["steer/**", "tests/**", "stages/**", "measures/**", "policy/**", "intents/INT-*.toml", "models/MOD-*.toml", ".claude/**", ".github/**", "CODEOWNERS", "CLAUDE.md", "raw/**", "interviews/APPROVED.toml"]
+agent_writable = ["intents/drafts/**", "models/drafts/**", "observations/briefs/**", "interviews/guides/**"]
 
 [standards]
 # Files hashed into policy/standards.lock.
-paths = ["stages/*.toml", "measures/*.toml", "policy/*.toml", "intents/INT-*.toml"]
+paths = ["stages/*.toml", "measures/*.toml", "policy/*.toml", "intents/INT-*.toml", "models/MOD-*.toml"]
