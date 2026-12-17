@@ -182,6 +182,14 @@ def validate_repo(repo) -> tuple[list[str], list[str]]:
         errors += e
         warnings += w
 
+    from . import connect as connect_mod, goals as goals_mod
+    e, w = connect_mod.validate(repo)
+    errors += e
+    warnings += w
+    e, w = goals_mod.validate(repo)
+    errors += e
+    warnings += w
+
     stage_names = []
     for path in sorted((repo.root / "stages").glob("*.toml")):
         card = load_toml(path)

@@ -688,6 +688,202 @@ class FirstHandRungs(unittest.TestCase):
         self.assertIn("Record where the model was wrong or silent", text)
 
 
+class GoalTree(unittest.TestCase):
+    def repo(self):
+        return Repo(root=ROOT, as_of=AS_OF)
+
+    def test_the_shipped_tree_is_sound(self):
+        from steer import goals
+        errors, _ = goals.validate(self.repo())
+        self.assertEqual(errors, [])
+
+    def with_tree(self, edit):
+        from steer import goals
+        tree = goals.load(self.repo())
+        edit(tree)
+        return goals.validate(self.repo(), tree)[0]
+
+    def test_an_orphan_is_refused(self):
+        errors = self.with_tree(lambda t: t["link"].__delitem__(slice(0, len(t["link"]))))
+        self.assertTrue(any("orphan" in e for e in errors))
+
+    def test_a_link_must_go_up(self):
+        def edit(t):
+            t["link"][0]["from"], t["link"][0]["to"] = "G-0-1", "G-1-1"
+        self.assertTrue(any("go up the tiers" in e for e in self.with_tree(edit)))
+
+    def test_an_owner_must_be_a_person(self):
+        def edit(t):
+            t["node"][0]["owner"] = "agent:finance"
+        self.assertTrue(any("must be a person" in e for e in self.with_tree(edit)))
+
+    def test_an_unknown_source_is_refused(self):
+        def edit(t):
+            t["node"][0]["source"] = "made-up"
+        self.assertTrue(any("not in connectors" in e for e in self.with_tree(edit)))
+
+    def test_an_effect_range_needs_both_ends_and_a_unit(self):
+        def edit(t):
+            t["link"][0].pop("effect_high")
+        self.assertTrue(any("both effect_low and effect_high" in e for e in self.with_tree(edit)))
+
+    def test_line_of_sight_chains_the_effect_and_names_the_weakest_link(self):
+        from steer import goals
+        repo = self.repo()
+        sight = goals.line_of_sight(repo, repo.intent("INT-0001"))
+        self.assertEqual(sight[0]["top"]["id"], "G-0-1")
+        self.assertAlmostEqual(sight[0]["effect_low"], -14.4)
+        self.assertAlmostEqual(sight[0]["effect_high"], -9.6)
+        self.assertEqual(sight[0]["weakest_grade"], "reported")
+
+    def test_a_chain_without_numbers_claims_no_effect(self):
+        from steer import goals
+        tree = goals.load(self.repo())
+        tree["link"][0].pop("effect_low")
+        tree["link"][0].pop("effect_high")
+        repo = self.repo()
+        sight = goals.line_of_sight(repo, repo.intent("INT-0001"), tree)
+        self.assertIsNone(sight[0]["effect_low"])
+
+    def test_links_are_tested_against_the_readings(self):
+        from steer import goals
+        rows = {r["link"]: r for r in goals.test_links(self.repo())}
+        self.assertIn("supported", rows["G-3-1 -> G-1-1"]["verdict"])
+        self.assertTrue(rows["G-2-1 -> G-1-1"]["verdict"].startswith("untestable"))
+
+    def test_a_link_that_goes_the_wrong_way_is_called_contradicted(self):
+        from steer import goals
+        tree = goals.load(self.repo())
+        for lk in tree["link"]:
+            if lk["from"] == "G-3-1" and lk["to"] == "G-1-1":
+                lk["association"] = "same"
+        rows = {r["link"]: r for r in goals.test_links(self.repo(), tree)}
+        self.assertIn("CONTRADICTED", rows["G-3-1 -> G-1-1"]["verdict"])
+
+    def test_the_summary_shows_the_line_of_sight(self):
+        repo = self.repo()
+        text = summary_markdown(repo, repo.intent("INT-0001"), run_loop(repo, "INT-0001"))
+        self.assertIn("## Line of sight to the business", text)
+        self.assertIn("weakest link is graded", text)
+
+    def test_pearson_handles_flat_series(self):
+        from steer import goals
+        self.assertIsNone(goals.pearson([1, 1, 1, 1], [1, 2, 3, 4]))
+
+
+class Connectors(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.work = Path(self.tmp.name) / "r"
+        shutil.copytree(ROOT, self.work, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        self.repo = Repo(root=self.work, as_of=AS_OF)
+        self.files = Path(self.tmp.name) / "in"
+        self.files.mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, name, text):
+        p = self.files / name
+        p.write_text(text, encoding="utf-8")
+        return p
+
+    def test_the_register_is_sound(self):
+        from steer import connect
+        errors, _ = connect.validate(self.repo)
+        self.assertEqual(errors, [])
+
+    def test_write_access_is_never_registered(self):
+        from steer import connect
+        text = (self.work / "connectors/registry.toml").read_text().replace('access = "read_only"', 'access = "read_write"', 1)
+        (self.work / "connectors/registry.toml").write_text(text)
+        errors, _ = connect.validate(self.repo)
+        self.assertTrue(any("read_only" in e for e in errors))
+
+    def test_scanner_finds_the_common_patterns(self):
+        from steer import connect
+        text = "Call me on 07700 900123 or jo@example.com. NI AB 12 34 56 C. Card 4539 1488 0343 6467. Sort 12-34-56 12345678. SW1A 1AA"
+        kinds = {k for k, _, _ in connect.scan(text)}
+        for k in ("email address", "UK mobile or landline number", "National Insurance number", "payment card number", "sort code with account number", "UK postcode"):
+            self.assertIn(k, kinds)
+
+    def test_a_number_that_fails_the_card_check_is_not_a_card(self):
+        from steer import connect
+        self.assertEqual([h for h in connect.scan("order 1234 5678 9012 3456") if h[0] == "payment card number"], [])
+
+    def test_ingest_blocks_personal_data_and_stores_nothing(self):
+        from steer import connect
+        f = self.write("call.txt", "Agent: hello. Customer: it is jo@example.com")
+        with self.assertRaises(ValueError) as cm:
+            connect.ingest_raw(self.repo, "contact-centre-transcripts", f, "2026-11-30", "agent:researcher")
+        self.assertIn("Nothing was stored", str(cm.exception))
+        self.assertEqual(len(grounding.items(self.repo)), len(grounding.items(Repo(root=ROOT, as_of=AS_OF))))
+
+    def test_redact_stores_a_clean_copy(self):
+        from steer import connect
+        f = self.write("call.txt", "Customer: it is jo@example.com and 07700 900123")
+        rid = connect.ingest_raw(self.repo, "contact-centre-transcripts", f, "2026-11-30", "agent:researcher", do_redact=True)
+        item = grounding.items(self.repo)[rid]
+        body = (self.work / item["path"]).read_text()
+        self.assertIn("[email]", body)
+        self.assertNotIn("example.com", body)
+        self.assertEqual(item["kind"], "transcript")
+        self.assertEqual(item["privacy"], "redacted")
+        self.assertIn("redacted by the ingest scanner", item["source"])
+
+    def test_a_clean_transcript_lands_with_the_registered_grade(self):
+        from steer import connect
+        f = self.write("call.txt", "Agent: how can I help? Customer: I moved last week and the app keeps failing.")
+        rid = connect.ingest_raw(self.repo, "contact-centre-transcripts", f, "2026-11-30", "agent:researcher")
+        self.assertEqual(grounding.grade_of(grounding.items(self.repo)[rid]), "recorded")
+        self.assertEqual(grounding.verify_raw(self.repo), [])
+
+    def test_a_planned_or_unknown_source_is_refused(self):
+        from steer import connect
+        f = self.write("s.csv", "date,value\n2026-11-28,1\n")
+        with self.assertRaises(ValueError):
+            connect.ingest_readings(self.repo, "post-task-survey", f, "x.y", "agent:a")
+        with self.assertRaises(ValueError):
+            connect.ingest_readings(self.repo, "nope", f, "x.y", "agent:a")
+
+    def test_consented_material_needs_a_consent_reference(self):
+        from steer import connect
+        f = self.write("n.md", "Notes.")
+        with self.assertRaises(ValueError):
+            connect.ingest_raw(self.repo, "research-repository", f, "2026-11-30", "agent:r")
+
+    def test_readings_append_and_never_overwrite(self):
+        from steer import connect
+        f = self.write("a.csv", "date,value\n2026-11-28,70\n2026-12-01,71\n")
+        added, same = connect.ingest_readings(self.repo, "product-analytics", f, "ux.test_series", "agent:a")
+        self.assertEqual((added, same), (2, 0))
+        again = connect.ingest_readings(self.repo, "product-analytics", f, "ux.test_series", "agent:a")
+        self.assertEqual(again, (0, 2))
+        g = self.write("b.csv", "date,value\n2026-11-28,99\n")
+        with self.assertRaises(ValueError):
+            connect.ingest_readings(self.repo, "product-analytics", g, "ux.test_series", "agent:a")
+
+    def test_readings_need_the_exact_header_and_real_dates(self):
+        from steer import connect
+        for body in ("when,value\n2026-11-28,1\n", "date,value\nyesterday,1\n", "date,value\n2026-11-28,abc\n", "date,value\n2027-01-01,1\n"):
+            with self.assertRaises(ValueError):
+                connect.ingest_readings(self.repo, "product-analytics", self.write("x.csv", body), "ux.t", "agent:a")
+
+    def test_freshness_names_a_stale_source(self):
+        from steer import connect
+        late = Repo(root=ROOT, as_of="2027-03-01")
+        verdicts = {r["id"]: r["verdict"] for r in connect.freshness(late)}
+        self.assertTrue(verdicts["product-analytics"].startswith("STALE"))
+        self.assertEqual(verdicts["post-task-survey"], "planned")
+
+    def test_the_cli_ingests_and_refuses(self):
+        f = self.write("call.txt", "Customer: call me on 07700 900123")
+        run = subprocess.run([sys.executable, "-m", "steer", "--as-of", AS_OF, "ingest", "raw", "--source", "contact-centre-transcripts",
+                              "--file", str(f), "--captured", "2026-11-30", "--by", "agent:researcher"], cwd=self.work, capture_output=True, text=True)
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("Nothing was stored", run.stdout)
+
+
 class EndToEnd(unittest.TestCase):
     def test_fresh_copy_passes_checks_and_loop(self):
         with tempfile.TemporaryDirectory() as tmp:

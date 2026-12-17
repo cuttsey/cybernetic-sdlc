@@ -169,6 +169,16 @@ def summary_markdown(repo, intent: dict, decisions: list[Decision]) -> str:
               f"**How we will know:** {out['measure']} moves from {out['baseline']} to {out['target']}, and anything from {out['tolerance_low']} to {out['tolerance_high']} counts as on target. Released {out['release_date']}, reviewed {out['review_date']}.",
               f"**Checked by:** {len(intent.get('acceptance', []))} acceptance checks, each tied to a person it serves. {len(intent.get('constraint', []))} {'constraint' if len(intent.get('constraint', [])) == 1 else 'constraints'} must never be crossed.", ""]
 
+    from . import goals as goals_mod
+    sight = goals_mod.sight_lines(repo, intent)
+    if sight:
+        lines += ["## Line of sight to the business", "",
+                  "The chain from this outcome up to what the business is held to. Each step is a claim with a grade, and `steer goals test` checks it against the readings.", ""]
+        lines += [f"- {s}" for s in sight]
+        lines.append("")
+    elif goals_mod.load(repo):
+        lines += ["## Line of sight to the business", "", "This outcome is not in the goal tree, so nobody has said what it is worth to the business. Add it before the work is funded.", ""]
+
     lines += ["## Gate decisions", ""]
     for d in decisions:
         word = PLAIN[d.decision].format(target=d.target)

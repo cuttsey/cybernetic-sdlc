@@ -252,6 +252,73 @@ def cmd_raw(repo, args) -> int:
     return 0
 
 
+def cmd_goals(repo, args) -> int:
+    from . import goals
+    tree = goals.load(repo)
+    if not tree:
+        print("no goals/tree.toml in this repository")
+        return 1
+    errors, warnings = goals.validate(repo, tree)
+    if args.action == "tree":
+        print(goals.tree_text(repo, tree))
+        return 0
+    if args.action == "test":
+        rows = goals.test_links(repo, tree)
+        print(f"{'link':<18}{'claim':<9}{'grade':<10}{'points':>6}{'r':>8}  verdict")
+        for r in rows:
+            rv = "-" if r["r"] is None else f"{r['r']:+.2f}"
+            print(f"{r['link']:<18}{r['claim']:<9}{r['grade']:<10}{r['n']:>6}{rv:>8}  {r['verdict']}")
+        print("\nA link that agrees with the readings is a clue, not proof. Only an experiment earns the grade 'tested'.")
+        return 1 if any("CONTRADICTED" in r["verdict"] for r in rows) else 0
+    if args.action == "sight":
+        intent = repo.intent(resolve_intent(repo, args.intent))
+        lines = goals.sight_lines(repo, intent, tree)
+        if not lines:
+            print(f"{intent['id']}: its outcome measure is not in the goal tree, so nobody can say what it is worth to the business")
+            return 1
+        for line in lines:
+            print("- " + line)
+        return 0
+    for e in errors:
+        print(f"  error: {e}")
+    for w in warnings:
+        print(f"  warning: {w}")
+    print("goal tree sound" if not errors else f"{len(errors)} error(s)")
+    return 1 if errors else 0
+
+
+def cmd_sources(repo, args) -> int:
+    from . import connect
+    errors, warnings = connect.validate(repo)
+    for e in errors:
+        print(f"  error: {e}")
+    for w in warnings:
+        print(f"  warning: {w}")
+    print(f"{'source':<28}{'status':<9}{'grade':<10}{'privacy':<18}{'latest':<12}verdict")
+    for r in connect.freshness(repo):
+        print(f"{r['id']:<28}{r['status']:<9}{r['grade']:<10}{r['privacy']:<18}{r['latest']:<12}{r['verdict']}")
+    return 1 if errors else 0
+
+
+def cmd_ingest(repo, args) -> int:
+    from . import connect
+    try:
+        if args.action == "raw":
+            if not args.captured:
+                raise ValueError("ingest raw needs --captured")
+            rid = connect.ingest_raw(repo, args.source, Path(args.file), args.captured, args.by, args.consent_ref, args.redact)
+            print(f"stored as {rid} from {args.source}, graded {grounding.KIND_GRADE[connect.load(repo)[args.source]['lands_as'][4:]]}. Cite it from the model with an [[evidence]] entry.")
+        else:
+            if not args.series:
+                raise ValueError("ingest readings needs --series")
+            added, same = connect.ingest_readings(repo, args.source, Path(args.file), args.series, args.by)
+            print(f"{args.series}: {added} new reading(s), {same} already held")
+    except ValueError as err:
+        print(f"error: {err}")
+        return 1
+    return 0
+
+
 def cmd_trace(repo, args) -> int:
     model = _model_for(repo, args)
     ok, reasons, a = grounding.check(repo, model)
@@ -416,6 +483,18 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("approve", cmd_approve, "record a person's approval of a gate (Claude Code asks the person first)")
     p.add_argument("stage")
     p.add_argument("--by", required=True, help="the approving person, for example human:research-lead")
+    p = add("goals", cmd_goals, "check the goal hierarchy, show it, test its links against the readings, or show an intent's line of sight to the business")
+    p.add_argument("action", nargs="?", default="check", choices=["check", "tree", "test", "sight"])
+    add("sources", cmd_sources, "list the registered data sources with their grade, privacy class and freshness", intent=False)
+    p = add("ingest", cmd_ingest, "land data from a registered connector, with the personal-data guard", intent=False)
+    p.add_argument("action", choices=["raw", "readings"])
+    p.add_argument("--source", required=True, help="the id of the source in connectors/registry.toml")
+    p.add_argument("--file", required=True, help="the file the MCP server's output was saved to")
+    p.add_argument("--captured", help="for raw: the date the material was captured")
+    p.add_argument("--series", help="for readings: the series name, written to data/readings/<series>.csv")
+    p.add_argument("--by", required=True, help="agent:<name> or human:<name>")
+    p.add_argument("--consent-ref", help="for consented sources: the consent record reference")
+    p.add_argument("--redact", action="store_true", help="store a redacted copy if personal data is found")
     add("report", cmd_report, "write a Markdown report to reports/")
     add("summary", cmd_summary, "write a one-page plain-English summary to reports/: opportunity brief, success brief, gate decisions, what to learn next")
     return ap

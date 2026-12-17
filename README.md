@@ -6,6 +6,8 @@ Most AI-assisted delivery set-ups make work faster and then hope. This one start
 
 It is the working companion to the article *The cybernetic SDLC playbook: steering software delivery with AI agents*.
 
+A nine-step interactive walkthrough, using one address change as the example, is on the project site, which is intended to live at [jamieacutt.com/agentic-sdlc](https://jamieacutt.com/agentic-sdlc). Its source is in [`site/`](site/): static HTML and CSS with no build step, with `index.html` as the entry page.
+
 ## Quick start
 
 ```bash
@@ -61,6 +63,13 @@ Measures are judged against their own baseline, using control-chart style rules 
 ## The dual-track method
 
 The agents follow the same model as the [dual-track method](https://jamieacutt.com/dual-track-method/v2/): discovery runs ahead of delivery, a customer compass is pointed before planning, and every stage produces something a person can read. Each model carries a `[compass]` (vision, outcome, customer, and whether the outcome and method are known). `make summary` writes a one-page plain-English account: opportunity brief, success brief, gate decisions and what to learn next. [docs/dual-track.md](docs/dual-track.md) maps one to the other.
+
+## At enterprise scale
+
+Two additions make the model usable in a large organisation. [docs/enterprise.md](docs/enterprise.md) marks what the repository builds and what it only specifies.
+
+- **A goal hierarchy.** `goals/tree.toml` links delivery and experience measures up through customer and business outcomes to the financial and conduct outcomes the board is held to. Each link is a claim with a mechanism, a grade and an owner. `make goals-sight` shows the predicted effect of an intent on the top tier and its weakest link. `make goals-test` checks each claim against the readings.
+- **Connectors.** `connectors/registry.toml` registers each outside source of customer data (transcripts, research, analytics, surveys, tickets, finance), read-only, with its grade, privacy class, owner and freshness. `steer ingest` is the only route in, and a scanner stops personal data. The `steer-connect` skill tells agents how to fetch from the firm's MCP servers and land the result.
 
 ## The worked example
 

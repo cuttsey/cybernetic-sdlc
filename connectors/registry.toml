@@ -1,0 +1,138 @@
+# The register of every outside source the agents may read. A standard: adding a source needs a recorded approval.
+#
+# Genchi genbutsu needs data about the customer. At a large firm that data lives in other people's systems,
+# so each source is reached through an MCP server that the platform team runs and the data owner approves.
+# This file does not name vendors or tools. It records what the source is, how it may be read and where it lands.
+#
+# Rules every source must meet (the engine checks the shape; people check the facts):
+#   access      read_only. The server's own role or token must be read-only; asking the model to behave is not a control
+#   grade       the evidence grade the data earns once landed (observed, recorded, walked, reported)
+#   privacy     consented, redacted or no-personal-data (see raw/INDEX.toml), and the lawful basis
+#   lands_as    raw:<kind>  (written through `steer ingest raw`)  or  readings  (written through `steer ingest readings`)
+#   status      live (approved and connected), planned (agreed, not yet connected), or fixture (sample files only)
+
+[[source]]
+id = "contact-centre-transcripts"
+name = "Contact centre call transcripts"
+class = "transcripts"
+mcp = "a transcript store or speech-analytics server run by the contact centre platform team"
+access = "read_only"
+grade = "recorded"
+privacy = "redacted"
+lawful_basis = "legitimate interest in service improvement; calls announced as recorded"
+redact = ["names", "contact details", "account and card numbers", "addresses"]
+retention_days = 365
+owner = "human:contact-centre-lead"
+freshness_days = 35
+cadence = "monthly sample of 30 calls per intent"
+lands_as = "raw:transcript"
+feeds = ["G-1-1", "G-2-2"]
+status = "fixture"
+
+[[source]]
+id = "research-repository"
+name = "User interviews and research repository"
+class = "interviews"
+mcp = "the research repository's server, limited to studies with a consent record"
+access = "read_only"
+grade = "observed"
+privacy = "consented"
+lawful_basis = "participant consent recorded per study"
+redact = ["names"]
+retention_days = 730
+owner = "human:research-lead"
+freshness_days = 120
+cadence = "per study"
+lands_as = "raw:observation"
+feeds = ["G-2-1", "G-2-2"]
+status = "fixture"
+
+[[source]]
+id = "product-analytics"
+name = "Product analytics and conversion funnels"
+class = "events"
+mcp = "the analytics warehouse's server, exposing aggregate funnel tables only"
+access = "read_only"
+grade = "recorded"
+privacy = "no-personal-data"
+lawful_basis = "aggregated counts; no identifiers leave the warehouse"
+redact = []
+retention_days = 1095
+owner = "human:analytics-lead"
+freshness_days = 45
+cadence = "weekly in production; monthly in this example"
+lands_as = "readings"
+feeds = ["G-2-1", "G-3-1"]
+status = "fixture"
+
+[[source]]
+id = "post-task-survey"
+name = "Post-task survey (customer effort and satisfaction)"
+class = "voice-of-customer"
+mcp = "the survey platform's server, exposing scores and free text after redaction"
+access = "read_only"
+grade = "reported"
+privacy = "redacted"
+lawful_basis = "survey responses given with notice of use for service improvement"
+redact = ["names", "contact details"]
+retention_days = 730
+owner = "human:insight-lead"
+freshness_days = 35
+cadence = "monthly"
+lands_as = "readings"
+feeds = ["G-3-2"]
+status = "planned"
+
+[[source]]
+id = "case-management"
+name = "Case management and tickets"
+class = "tickets"
+mcp = "the case system's server, limited to closed cases and a service account without customer search"
+access = "read_only"
+grade = "recorded"
+privacy = "redacted"
+lawful_basis = "legitimate interest in service improvement"
+redact = ["names", "contact details", "account and card numbers", "addresses"]
+retention_days = 365
+owner = "human:service-owner"
+freshness_days = 35
+cadence = "monthly"
+lands_as = "raw:ticket"
+feeds = ["G-2-2"]
+status = "fixture"
+
+[[source]]
+id = "complaints-system"
+name = "Complaints register"
+class = "complaints"
+mcp = "the complaints system's server, counts by product and root cause only"
+access = "read_only"
+grade = "recorded"
+privacy = "no-personal-data"
+lawful_basis = "aggregated counts used for conduct monitoring"
+redact = []
+retention_days = 2190
+owner = "human:conduct-risk-lead"
+freshness_days = 35
+cadence = "monthly"
+lands_as = "readings"
+feeds = ["G-0-2"]
+status = "planned"
+
+[[source]]
+id = "finance-warehouse"
+name = "Finance and cost-to-serve warehouse"
+class = "finance"
+mcp = "the finance data mart's server, reporting-layer tables only, never the ledger"
+access = "read_only"
+grade = "reported"
+privacy = "no-personal-data"
+lawful_basis = "management accounts; no customer data"
+redact = []
+retention_days = 2555
+owner = "human:finance-partner"
+freshness_days = 45
+cadence = "monthly"
+lands_as = "readings"
+feeds = ["G-0-1"]
+status = "fixture"

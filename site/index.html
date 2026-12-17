@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cybernetic SDLC</title>
+<link rel="canonical" href="https://jamieacutt.com/agentic-sdlc/">
+<meta name="claude:search" content="Product page for Cybernetic SDLC, an open-source agentic software delivery loop that models the customer, grounds the model in first-hand evidence and stops when the model is wrong. Single scrolling page with SVG diagrams in white, black and light grey with large Inter headlines, numbered sections, a seven-stage strip, six refusal cards, tables and install steps. Similar to a Fastidious-style open-source project landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header class="nav"><div class="wrap">
+ <a class="brand" href="#top" aria-label="Jamie Acutt, Cybernetic SDLC"><img class="logo" src="logo.png" width="36" height="36" alt=""><span class="nm">Jamie Acutt</span></a>
+ <ul>
+  <li><a href="#walk">Walkthrough</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#model">Model</a></li>
+  <li><a href="#gemba">Gemba</a></li>
+  <li><a href="#adapt">Adapt</a></li>
+  <li><a href="#dual">Dual-track</a></li>
+  <li><a href="#agents">Agents</a></li>
+  <li><a href="#enterprise">Enterprise</a></li>
+  <li><a href="#runs">Proof</a></li>
+  <li><a href="#run">Run it</a></li>
+  <li><a href="article.html">Article</a></li>
+ </ul>
+ <a class="pill small" href="https://github.com/cuttsey/cybernetic-sdlc">Get the repo</a>
+</div></header>
+
+<main>
+<div class="wrap">
+<section class="hero">
+ <p class="eyebrow">Open source, MIT licence</p>
+ <h1 class="big">Cybernetic<br>SDLC.</h1>
+ <p class="tagline">Teach agents to be customer obsessed.<br>Adaptive software that powers better customer outcomes.</p>
+ <p class="lead">Software built by AI agents that start from the people it serves, check what they find against real customers, <b>and go back to those customers whenever the software misses.</b></p>
+ <div class="btns">
+  <a class="pill" href="https://github.com/cuttsey/cybernetic-sdlc">Get the repository</a>
+  <a class="pill ghost" href="article.html">Read the article</a>
+ </div>
+ <div class="meta">
+  <div><div class="k">Built for</div><div class="v">Product, design and engineering leads</div></div>
+  <div><div class="k">Runs on</div><div class="v">Python and Claude Code skills</div></div>
+  <div><div class="k">Needs</div><div class="v">Python 3.11 and make</div></div>
+  <div><div class="k">Example data</div><div class="v">Synthetic, fixed by a seed</div></div>
+ </div>
+</section>
+
+<section class="strip" aria-label="The seven stages">
+ <figure class="fig"><svg viewBox="0 0 1000 316" role="img" aria-label="The seven stages: understand, plan and design are discovery; build, test and deploy are delivery; maintain closes the loop and returns to understand. A gate sits between each stage." xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1A1A1A"/></marker></defs><rect x="0" y="76" width="118" height="104" fill="#F2F2F2"/><text x="14" y="102" font-size="13" font-weight="500" fill="#6B6B6B" text-anchor="start">1</text><text x="14" y="136" font-size="17" font-weight="800" fill="#1A1A1A" text-anchor="start">Understand</text><text x="14" y="160" font-size="11.5" font-weight="500" fill="#6B6B6B" text-anchor="start">who it serves</text><circle cx="132.5" cy="128" r="7" fill="#1A1A1A"/><rect x="147" y="76" width="118" height="104" fill="#F2F2F2"/><text x="161" y="102" font-size="13" font-weight="500" fill="#6B6B6B" text-anchor="start">2</text><text x="161" y="136" font-size="17" font-weight="800" fill="#1A1A1A" text-anchor="start">Plan</text><text x="161" y="160" font-size="11.5" font-weight="500" fill="#6B6B6B" text-anchor="start">intent, checks</text><circle cx="279.5" cy="128" r="7" fill="#1A1A1A"/><rect x="294" y="76" width="118" height="104" fill="#F2F2F2"/><text x="308" y="102" font-size="13" font-weight="500" fill="#6B6B6B" text-anchor="start">3</text><text x="308" y="136" font-size="17" font-weight="800" fill="#1A1A1A" text-anchor="start">Design</text><text x="308" y="160" font-size="11.5" font-weight="500" fill="#6B6B6B" text-anchor="start">what to build</text><circle cx="426.5" cy="128" r="7" fill="#1A1A1A"/><rect x="441" y="76" width="118" height="104" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="455" y="102" font-size="13" font-weight="500" fill="#6B6B6B" text-anchor="start">4</text><text x="455" y="136" font-size="17" font-weight="800" fill="#1A1A1A" text-anchor="start">Build</text><text x="455" y="160" font-size="11.5" font-weight="500" fill="#6B6B6B" text-anchor="start">agents build</text><circle cx="573.5" cy="128" r="7" fill="#1A1A1A"/><rect x="588" y="76" width="118" height="104" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="602" y="102" font-size="13" font-weight="500" fill="#6B6B6B" text-anchor="start">5</text><text x="602" y="136" font-size="17" font-weight="800" fill="#1A1A1A" text-anchor="start">Test</text><text x="602" y="160" font-size="11.5" font-weight="500" fill="#6B6B6B" text-anchor="start">checks run</text><circle cx="720.5" cy="128" r="7" fill="#1A1A1A"/><rect x="735" y="76" width="118" height="104" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="749" y="102" font-size="13" font-weight="500" fill="#6B6B6B" text-anchor="start">6</text><text x="749" y="136" font-size="17" font-weight="800" fill="#1A1A1A" text-anchor="start">Deploy</text><text x="749" y="160" font-size="11.5" font-weight="500" fill="#6B6B6B" text-anchor="start">release safely</text><circle cx="867.5" cy="128" r="7" fill="#1A1A1A"/><rect x="882" y="76" width="118" height="104" fill="#1A1A1A"/><text x="896" y="102" font-size="13" font-weight="500" fill="#cfcfcf" text-anchor="start">7</text><text x="896" y="136" font-size="17" font-weight="800" fill="#fff" text-anchor="start">Maintain</text><text x="896" y="160" font-size="11.5" font-weight="500" fill="#cfcfcf" text-anchor="start">review all groups</text><text x="0" y="26" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="start">DISCOVERY</text><line x1="0" y1="40" x2="412" y2="40" stroke="#1A1A1A" stroke-width="3"/><text x="441" y="26" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="start">DELIVERY</text><line x1="441" y1="40" x2="853" y2="40" stroke="#1A1A1A" stroke-width="3"/><text x="882" y="26" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="start">CLOSE THE LOOP</text><line x1="882" y1="40" x2="1000" y2="40" stroke="#6B6B6B" stroke-width="3"/><path d="M941.0 186 V238 H59.0 V184" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ah)"/><text x="500" y="266" font-size="14" font-weight="600" fill="#1A1A1A" text-anchor="middle">A missed outcome returns to understand: the model is the first thing to doubt.</text><circle cx="12" cy="296" r="7" fill="#1A1A1A"/><text x="28" y="301" font-size="14" font-weight="500" fill="#6B6B6B" text-anchor="start">A gate between stages answers advance, return or stop.</text></svg></figure>
+ <p class="cap">Seven stages and a gate between each. Everything that follows explains what sits inside the boxes and why the dashed line matters.</p>
+</section>
+
+<section class="num" id="walk" aria-labelledby="walk-h">
+ <span class="kick"><span class="n">00</span><span class="l">The walkthrough</span></span>
+ <h2 class="sec" id="walk-h">Nine steps, one address change.</h2>
+ <div class="wk" id="wk">
+  <div class="wk-stage"><svg id="wkSvg" viewBox="0 0 1000 540" role="img" aria-label="A walkthrough of the cybernetic SDLC using an address change: a model of the customer, a goal, a line up to servicing cost, data from the firm's systems, seven stages with a person approving, and readings that return to the model." xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif"><defs><marker id="wa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1A1A1A"/></marker></defs><g class="nd" data-on="2,9"><rect class="bx" x="40" y="30" width="420" height="70"/><text class="tt" x="54" y="54">Model of the customer</text><text class="sb" x="54" y="86">who they are, what they want, with the evidence</text></g><g class="nd" data-on="3"><rect class="bx" x="500" y="30" width="460" height="70"/><text class="tt" x="514" y="54">Goal and measure</text><text class="sb" x="514" y="86">fewer address-change contacts, read monthly</text></g><line class="ar fl nd" data-on="2,3" x1="462" y1="65" x2="496" y2="65" marker-end="url(#wa)"/><g class="nd" data-on="4"><rect class="bx" x="40" y="140" width="280" height="60"/><text class="tt" x="54" y="164">Completion rate</text><text class="sb" x="54" y="186">experience measure</text><text class="lv" id="lvC" x="306" y="178" text-anchor="end">70.4%</text><rect class="bx" x="360" y="140" width="280" height="60"/><text class="tt" x="374" y="164">Contacts</text><text class="sb" x="374" y="186">business outcome, a month</text><text class="lv" id="lvN" x="626" y="178" text-anchor="end">3,800</text><rect class="bx" x="680" y="140" width="280" height="60"/><text class="tt" x="694" y="164">Servicing cost</text><text class="sb" x="694" y="186">enterprise outcome, a month</text><text class="lv" id="lvM" x="946" y="178" text-anchor="end">£93.1k</text><line class="ar fl" x1="322" y1="170" x2="356" y2="170" marker-end="url(#wa)"/><line class="ar fl" x1="642" y1="170" x2="676" y2="170" marker-end="url(#wa)"/><text class="gl" x="340" y="132" text-anchor="middle">observed</text><text class="gl" x="660" y="132" text-anchor="middle">reported</text></g><g class="nd" data-on="5"><rect class="bx" x="40" y="250" width="160" height="60"/><text class="tt" x="54" y="274">Transcripts</text><text class="sb" x="54" y="296">read-only</text><rect class="bx" x="212" y="250" width="160" height="60"/><text class="tt" x="226" y="274">Analytics</text><text class="sb" x="226" y="296">read-only</text><rect class="bx" x="384" y="250" width="160" height="60"/><text class="tt" x="398" y="274">Research</text><text class="sb" x="398" y="296">read-only</text><rect class="bx" x="556" y="250" width="160" height="60"/><text class="tt" x="570" y="274">Finance</text><text class="sb" x="570" y="296">read-only</text><rect class="bx" x="740" y="250" width="220" height="60"/><text class="tt" x="754" y="274">A person goes to see</text><text class="sb" x="754" y="296">real customers, first hand</text><rect class="guard" x="40" y="320" width="920" height="6"/></g><g class="nd" data-on="1,6,7"><rect class="bx" x="40.0" y="360" width="108" height="70"/><text class="tt" x="54.0" y="400" style="font-size:14.5px">Understand</text><rect class="bx" x="175.3" y="360" width="108" height="70"/><text class="tt" x="189.3" y="400" style="font-size:14.5px">Plan</text><rect class="bx" x="310.7" y="360" width="108" height="70"/><text class="tt" x="324.7" y="400" style="font-size:14.5px">Design</text><rect class="bx" x="446.0" y="360" width="108" height="70"/><text class="tt" x="460.0" y="400" style="font-size:14.5px">Build</text><rect class="bx" x="581.3" y="360" width="108" height="70"/><text class="tt" x="595.3" y="400" style="font-size:14.5px">Test</text><rect class="bx" x="716.7" y="360" width="108" height="70"/><text class="tt" x="730.7" y="400" style="font-size:14.5px">Deploy</text><rect class="bx" x="852.0" y="360" width="108" height="70"/><text class="tt" x="866.0" y="400" style="font-size:14.5px">Maintain</text><circle class="gate" cx="161.7" cy="395" r="8"/><circle class="gate" cx="297.0" cy="395" r="8"/><circle class="gate gappr" cx="432.3" cy="395" r="8"/><path id="tick" class="tk" d="M428.3 395 l3 3.5 l6 -7"/><circle class="gate" cx="567.7" cy="395" r="8"/><circle class="gate" cx="703.0" cy="395" r="8"/><circle class="gate" cx="838.3" cy="395" r="8"/></g><g class="nd" data-on="8,9"><rect class="bx" x="40" y="470" width="920" height="52"/><text class="tt" x="54" y="494">Readings from real people</text><text class="sb" x="54" y="508">what customers actually did, and what the numbers say</text></g><path class="loop nd" data-on="9" d="M40 496 H18 V65 H36" marker-end="url(#wa)"/><g class="tg gap" data-on="1"><rect x="40" y="30" width="920" height="70"/><text x="500" y="70" text-anchor="middle">Missing: a way to know the people it is for are better off</text></g><g class="tg" data-on="5" transform="translate(40,222)"><rect width="160" height="22" fill="#1A1A1A"/><text x="11" y="15.5">Read-only connections</text></g><g class="tg" data-on="5" transform="translate(740,222)"><rect width="127" height="22" fill="#1A1A1A"/><text x="11" y="15.5">A person watches</text></g><text class="gtxt tg" data-on="5" x="40" y="347">Personal data is stopped here</text><g class="tg" data-on="2" transform="translate(60,106)"><rect width="187" height="22" fill="#1A1A1A"/><text x="11" y="15.5">Each claim cites evidence</text></g><g class="tg" data-on="3" transform="translate(520,106)"><rect width="147" height="22" fill="#1A1A1A"/><text x="11" y="15.5">One outcome measure</text></g><g class="tg" data-on="1" transform="translate(40,334)"><rect width="107" height="22" fill="#1A1A1A"/><text x="11" y="15.5">Fast to build</text></g><g class="tg" data-on="6" transform="translate(300,334)"><rect width="173" height="22" fill="#1A1A1A"/><text x="11" y="15.5">Advance, return or stop</text></g><g class="tg" data-on="7" transform="translate(342,334)" id="wkgate"><rect width="180" height="22" fill="#1A1A1A"/><text x="11" y="15.5">Waits for a named person</text></g><g class="tg" data-on="8" transform="translate(60,446)"><rect width="193" height="22" fill="#1A1A1A"/><text x="11" y="15.5">Every claim is tested here</text></g><g class="tg" data-on="9" transform="translate(60,446)"><rect width="200" height="22" fill="#1A1A1A"/><text x="11" y="15.5">A miss returns to the model</text></g><g class="tg" data-on="6"><circle r="7" fill="#fff" stroke="#1A1A1A" stroke-width="2" cx="0" cy="0"><animateMotion dur="5s" repeatCount="indefinite" path="M60 395 H950"/></circle></g><g class="tg" data-on="8,9"><path class="spe" d="M620 512 L940 482"/><path id="spA" class="spa" pathLength="1" d="M620 512 L700 506 L780 499 L860 490 L940 483"/></g><g class="tg" data-on="8,9" id="wkVerdict" transform="translate(618,446)"><rect x="0" y="0" width="200" height="22" fill="#1A1A1A"/><text x="11" y="15.5">Supported: the model stands</text></g></svg></div>
+  <div class="wk-cap">
+   <div class="wk-num" id="wkN" aria-hidden="true">01</div>
+   <div class="wk-body">
+    <div class="wk-k" id="wkK"></div>
+    <p class="wk-t" id="wkT" aria-live="polite"></p>
+    <div class="wk-act">
+     <button type="button" class="wk-ap" id="wkAp">Approve as a named person</button>
+     <div class="wk-what" id="wkWhat" hidden>
+      <label for="wkR">If completion rises by <b id="wkP">0</b> points</label>
+      <input type="range" id="wkR" min="0" max="12" step="1" value="0">
+      <div class="wk-out"><div><span>Contacts avoided a month</span><b id="wkC">0</b></div><div><span>Servicing cost saved a month</span><b id="wkM">&pound;0</b></div></div>
+      <small>Ranges come from the graded links in the goal tree. The diagram shows the middle of each range. All figures are synthetic.</small>
+     </div>
+     <div class="wk-read" id="wkRead" hidden role="group" aria-label="What the readings show">
+      <button type="button" class="wk-b" data-v="agree" aria-pressed="true">Readings agree</button>
+      <button type="button" class="wk-b" data-v="miss" aria-pressed="false">Readings disagree</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="wk-prog" aria-hidden="true"><i id="wkPg"></i></div>
+  <div class="wk-bar">
+   <button type="button" class="wk-b" id="wkPrev" aria-label="Previous step">Back</button>
+   <button type="button" class="wk-b dark" id="wkPlay" aria-label="Pause">Pause</button>
+   <button type="button" class="wk-b" id="wkNext" aria-label="Next step">Next</button>
+   <div class="wk-dots" id="wkDots" role="tablist" aria-label="Steps"></div>
+  </div>
+ </div>
+ <h3 style="margin:48px 0 16px;font-weight:800;letter-spacing:-0.03em;font-size:28px">Three things to take away</h3>
+ <div class="three">
+  <div class="tile"><div class="k">One</div><h3>Model first</h3><p>The work starts from a written model of the customer, with each claim tied to something a person saw.</p></div>
+  <div class="tile"><div class="k">Two</div><h3>Every link is graded</h3><p>From a design measure up to the balance sheet, each step says how well it is known and is tested against readings.</p></div>
+  <div class="tile dark"><div class="k">Three</div><h3>A person decides</h3><p>Agents propose and build. A named person approves, and a miss sends the work back to the model.</p></div>
+ </div>
+</section>
+<script>
+(function(){
+ var steps=[["What AI teams lack", "AI agents can build software quickly, but on their own they cannot tell whether the people it is for are better off."], ["A model of the customer", "So the work starts with a model, a written account of who the customers are and what they want, with each claim tied to something a person saw."], ["A goal", "The model sets one goal, here fewer people phoning to change their address, and one measure that shows whether it is met."], ["The line to money", "Each measure is linked up to what the business answers for, here servicing cost, and every link is graded for how well it is known. Drag the slider to see the chain move."], ["Go and see", "Agents read the firm\u2019s systems through read-only connections, a person goes to watch real customers, and personal data is stopped at the door."], ["Seven stages", "The build moves through seven stages, and at each gate the work can advance, return to an earlier stage, or stop."], ["A person approves", "An agent cannot approve its own work, so a named person has to let it through the gate."], ["Readings come back", "Once it ships, real readings come back, and every claim in the model and the goal tree is tested against them. Try both outcomes."], ["A miss", "If the readings disagree, the work returns to the model, and the model is the first thing to doubt."]];
+ var wk=document.getElementById('wk');if(!wk)return;
+ var $=function(id){return document.getElementById(id)};
+ var svg=$('wkSvg'),K=$('wkK'),T=$('wkT'),N=$('wkN'),dots=$('wkDots'),ap=$('wkAp'),play=$('wkPlay'),gate=$('wkgate'),
+  what=$('wkWhat'),rng=$('wkR'),rd=$('wkRead'),pg=$('wkPg'),verdict=$('wkVerdict'),spA=$('spA'),
+  prev=$('wkPrev'),next=$('wkNext'),els=svg.querySelectorAll('[data-on]'),
+  i=0,playing=false,timer=null,demoT=null,approved=false,vs='agree',
+  reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,
+  GATE=6,WHAT=3,READ=7,AGREE='M620 512 L700 506 L780 499 L860 490 L940 483',MISS='M620 512 L700 510 L780 511 L860 509 L940 510';
+ if(reduce){Array.prototype.forEach.call(svg.querySelectorAll('animateMotion'),function(a){a.parentNode.removeChild(a)})}
+ function fmt(n){return Math.round(n).toLocaleString('en-GB')}
+ function upd(p){
+  p=+p;$('wkP').textContent=p;
+  $('wkC').textContent=p?fmt(50*p)+' to '+fmt(90*p):'0';
+  $('wkM').textContent=p?'\u00a3'+(0.4*p).toFixed(1)+'k to \u00a3'+(1.08*p).toFixed(1)+'k':'\u00a30';
+  $('lvC').textContent=(70.4+p).toFixed(1)+'%';
+  $('lvN').textContent=fmt(3800-70*p);
+  $('lvM').textContent='\u00a3'+(93.1-0.7*p).toFixed(1)+'k';
+  rng.style.setProperty('--v',(p/12*100)+'%');
+ }
+ function demo(){clearInterval(demoT);if(reduce||+rng.value!==0)return;var v=0;demoT=setInterval(function(){v++;rng.value=v;upd(v);if(v>=6)clearInterval(demoT)},300)}
+ rng.addEventListener('input',function(){stop();clearInterval(demoT);upd(rng.value)});
+ function setRead(st){
+  vs=st;var t=st==='agree'?'Supported: the model stands':'Not supported: doubt the model',
+   tx=verdict.querySelector('text'),rc=verdict.querySelector('rect');
+  tx.textContent=t;rc.setAttribute('width',Math.round(t.length*6.6+22));
+  spA.setAttribute('d',st==='agree'?AGREE:MISS);spA.classList.remove('draw');void spA.getBoundingClientRect();spA.classList.add('draw');
+  Array.prototype.forEach.call(rd.children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===st)});
+ }
+ Array.prototype.forEach.call(rd.children,function(b){b.onclick=function(){stop();setRead(b.getAttribute('data-v'))}});
+ steps.forEach(function(s,n){var b=document.createElement('button');b.type='button';b.className='wk-d';b.setAttribute('aria-label',(n+1)+' '+s[0]);b.title=s[0];b.onclick=function(){stop();go(n)};dots.appendChild(b)});
+ Array.prototype.forEach.call(els,function(e){
+  if(!e.classList.contains('nd')||e.tagName==='line'||e.tagName==='path')return;
+  var first=+e.getAttribute('data-on').split(',')[0]-1;
+  e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label','Go to step '+(first+1)+': '+steps[first][0]);
+  e.addEventListener('click',function(){stop();go(first)});
+  e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();stop();go(first)}});
+ });
+ var gt=gate.querySelector('text'),gr=gate.querySelector('rect');
+ function setGate(){var t=approved?'Approved by a named person':'Waits for a named person';gt.textContent=t;gr.setAttribute('width',Math.round(t.length*6.6+22))}
+ function delay(n){return n===WHAT?16000:7000}
+ function go(n,wait){
+  i=Math.max(0,Math.min(steps.length-1,n));clearTimeout(timer);
+  els.forEach(function(e){var on=e.getAttribute('data-on').split(',').indexOf(String(i+1))>-1;e.classList.toggle('on',on)});
+  svg.classList.toggle('appr',approved&&i>=GATE);
+  K.textContent=steps[i][0];T.textContent=steps[i][1];N.textContent=(i<9?'0':'')+(i+1);
+  [T,N].forEach(function(x){x.classList.remove('sw');void x.offsetWidth;x.classList.add('sw')});
+  Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i);d.classList.toggle('past',k<i);d.setAttribute('aria-current',k===i?'step':'false')});
+  var needs=(i===GATE&&!approved);
+  ap.style.display=(i===GATE)?'inline-flex':'none';ap.disabled=approved;ap.textContent=approved?'Approved':'Approve as a named person';
+  what.hidden=(i!==WHAT);rd.hidden=(i!==READ);
+  if(i===READ)setRead(vs);if(i===READ+1)setRead('miss');
+  if(i===WHAT)demo();else clearInterval(demoT);
+  setGate();prev.disabled=i===0;next.disabled=i===steps.length-1;
+  var d=wait||delay(i);
+  pg.style.transition='none';pg.style.width='0%';void pg.offsetWidth;
+  if(playing&&!needs&&i<steps.length-1){pg.style.transition='width '+d+'ms linear';pg.style.width='100%'}
+  if(playing){if(needs)return;if(i<steps.length-1)timer=setTimeout(function(){go(i+1)},d);else{playing=false;label()}}
+ }
+ function label(){play.textContent=playing?'Pause':(i===steps.length-1?'Replay':'Play');play.setAttribute('aria-label',play.textContent)}
+ function start(){playing=true;label();if(i===steps.length-1){approved=false;vs='agree';go(0)}else go(i)}
+ function stop(){playing=false;clearTimeout(timer);pg.style.transition='none';pg.style.width='0%';label()}
+ ap.onclick=function(){approved=true;go(i,1800)};
+ play.onclick=function(){playing?stop():start()};
+ prev.onclick=function(){stop();go(i-1)};next.onclick=function(){stop();go(i+1)};
+ wk.addEventListener('keydown',function(e){if(e.target&&e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){stop();go(i+1)}if(e.key==='ArrowLeft'){stop();go(i-1)}});
+ upd(0);go(0);label();
+ if('IntersectionObserver' in window&&!reduce){var started=false;new IntersectionObserver(function(en){if(en[0].isIntersecting&&!started){started=true;start()}},{threshold:.5}).observe(wk)}
+})();
+</script>
+
+<section class="num" id="problem">
+ <span class="kick"><span class="n">01</span><span class="l">The problem</span></span>
+ <h2 class="sec">Engineering is commoditising.</h2>
+ <div class="split">
+  <div class="body">
+   <p><b>When code is cheap and quick, what separates one company from another is how well it understands the people it serves.</b> Most companies believe they do. When Bain and Company surveyed 362 firms, 80% said they delivered a superior experience. Their customers said 8% did.</p>
+   <p>Anthropic's <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">AI-native SDLC playbook</a> diagnoses the bottleneck correctly: code is no longer the slowest step. It makes intent the start of the loop. As I read it, it does not say where that intent comes from.</p>
+   <p>This project answers that question. The source of intent is a model of the customer, and the loop treats that model as something that can be wrong.</p>
+  </div>
+  <div class="panel">
+   <div class="stats">
+    <div class="stat"><div class="num">80%</div><div class="what">of firms think they deliver a superior experience</div></div>
+    <div class="stat"><div class="num">8%</div><div class="what">of their customers agree</div></div>
+    <div class="stat"><div class="num">45%</div><div class="what">of product teams spoke to a customer last week</div></div>
+   </div>
+   <p class="small">Sources: <a href="https://media.bain.com/bainweb/PDFs/cms/hotTopics/closingdeliverygap.pdf">Bain and Company, 2005</a>, 362 firms. <a href="https://www.producttalk.org/adoption-of-discovery-habits/">Product Talk benchmark survey</a>, a self-selected sample in which 69% worked in product management, so the true rate across all companies is probably lower.</p>
+  </div>
+ </div>
+</section>
+
+<section class="num" id="idea">
+ <span class="kick"><span class="n">02</span><span class="l">The idea</span></span>
+ <h2 class="sec">Customer obsession becomes a property of the system.</h2>
+ <div class="body"><p>Customer obsession is usually a value that people hold and a leader repeats. Here the loop cannot start without a written account of who the software is for, and every goal, check and gate traces back to a person it serves. Three moves make that real.</p></div>
+<figure class="fig"><svg viewBox="0 0 920 300" role="img" aria-label="The steering loop: customer, model, intent, build, with readings returning to the model" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1A1A1A"/></marker></defs><rect x="0" y="30" width="200" height="100" fill="#F2F2F2" stroke="none" stroke-width="0"/><text x="20" y="76" font-size="22" font-weight="800" fill="#1A1A1A" text-anchor="start">Customer</text><text x="20" y="102" font-size="14" font-weight="500" fill="#6B6B6B" text-anchor="start">their circumstances</text><line x1="204" y1="80" x2="236" y2="80" stroke="#1A1A1A" stroke-width="2" marker-end="url(#ah)"/><rect x="240" y="30" width="200" height="100" fill="#1A1A1A" stroke="none" stroke-width="0"/><text x="260" y="76" font-size="22" font-weight="800" fill="#fff" text-anchor="start">Model</text><text x="260" y="102" font-size="14" font-weight="500" fill="#d0d0d0" text-anchor="start">wants and behaviour</text><line x1="444" y1="80" x2="476" y2="80" stroke="#1A1A1A" stroke-width="2" marker-end="url(#ah)"/><rect x="480" y="30" width="200" height="100" fill="#F2F2F2" stroke="none" stroke-width="0"/><text x="500" y="76" font-size="22" font-weight="800" fill="#1A1A1A" text-anchor="start">Intent</text><text x="500" y="102" font-size="14" font-weight="500" fill="#6B6B6B" text-anchor="start">outcomes and checks</text><line x1="684" y1="80" x2="716" y2="80" stroke="#1A1A1A" stroke-width="2" marker-end="url(#ah)"/><rect x="720" y="30" width="200" height="100" fill="#F2F2F2" stroke="none" stroke-width="0"/><text x="740" y="76" font-size="22" font-weight="800" fill="#1A1A1A" text-anchor="start">Build and ship</text><text x="740" y="102" font-size="14" font-weight="500" fill="#6B6B6B" text-anchor="start">agents behind gates</text><path d="M820 134 V196 H100 V138" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ah)"/><text x="450" y="284" font-size="14" font-weight="600" fill="#6B6B6B" text-anchor="middle">Readings from real people come back. A miss returns the work to the model.</text><rect x="250" y="214" width="180" height="44" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="340" y="242" font-size="16" font-weight="700" fill="#1A1A1A" text-anchor="middle">Go to the gemba</text><line x1="340" y1="212" x2="340" y2="136" stroke="#1A1A1A" stroke-width="2" marker-end="url(#ah)"/></svg></figure>
+ <div class="three">
+  <div class="tile"><div class="k">Move one</div><h3>Model the customer</h3><p>Write down their circumstances, what they want in each and how we would see it met. Make predictions the team is willing to be wrong about.</p></div>
+  <div class="tile"><div class="k">Move two</div><h3>Go to the gemba</h3><p>Ground the model in first-hand evidence. Second-hand reports and simulated customers cannot carry it alone.</p></div>
+  <div class="tile dark"><div class="k">Move three</div><h3>Adapt when wrong</h3><p>When people stop behaving as the model predicts, the loop goes back to understanding them before it builds more.</p></div>
+ </div>
+ <div class="callout">
+  <h3>How new is this?</h3>
+  <p>I searched for another agentic SDLC that gates on a testable customer model and found none, so I make the narrow claim only. Nearby work frames delivery around intent, outcomes and guardrails, or treats the customer as an input or a principle: see <a href="https://www.redhat.com/en/blog/building-future-core-concepts-red-hats-agentic-software-development-life-cycle">Red Hat</a>, <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-operationalizing-agentic-ai/software-delivery.html">AWS</a>, <a href="https://www.atlassian.com/blog/ai-at-work/ai-sdlc-transformation-playbook">Atlassian</a>, <a href="https://www.salesforce.com/in/news/stories/applied-ai-building-agents-playbook/">Salesforce</a> and <a href="https://www.thoughtworks.com/insights/blog/generative-ai/cybernetics-and-human-on-the-loop-in-agentic-coding">Thoughtworks</a>. Absence from search results is not proof. If you know of one, tell me.</p>
+ </div>
+</section>
+
+<section class="num" id="model">
+ <span class="kick"><span class="n">03</span><span class="l">Move one: model the customer</span></span>
+ <h2 class="sec">A model of the customer that can be wrong.</h2>
+ <div class="body">
+  <p>Conant and Ashby showed that a good regulator must contain a model of what it regulates. In delivery, the model that matters most is the one of the customer, and it has usually been missing. The repository holds it as a behaviour model, one file for each group of people, in six parts.</p>
+ </div>
+ <div class="tablewrap"><table>
+  <thead><tr><th>Part</th><th>The question it answers</th><th>What keeps it honest</th></tr></thead>
+  <tbody>
+   <tr><td>Circumstance</td><td>What situation is this person in, described as they would describe it?</td><td>A limit for each circumstance, so a good average cannot hide a group.</td></tr>
+   <tr><td>Desired outcome</td><td>What do they want to be true?</td><td>Scored for importance and satisfaction by the people themselves, with a cited source.</td></tr>
+   <tr><td>Behaviour</td><td>What would we see them do, or stop having to do, if it were met?</td><td>A reading for it, taken by circumstance.</td></tr>
+   <tr><td>Prediction</td><td>What do we expect to change if we ship this?</td><td>Set against the reading on its due date. A miss is a correction.</td></tr>
+   <tr><td>Attenuation</td><td>What did we choose to merge or ignore?</td><td>An owner and a review date.</td></tr>
+   <tr><td>Residual</td><td>What share of observed demand fits no circumstance?</td><td>A look threshold and a stop threshold.</td></tr>
+  </tbody></table></div>
+ <div class="body"><p>Everything else is worked backwards from the model. Each acceptance check names the outcome it serves or the people it protects, and a check that serves nobody is cut. Desired outcomes follow Ulwick's outcome-driven innovation, which scores each on importance and satisfaction.</p></div>
+</section>
+
+<section class="num" id="gemba">
+ <span class="kick"><span class="n">04</span><span class="l">Move two: go to the gemba</span></span>
+ <h2 class="sec">Go and see for yourself.</h2>
+ <div class="body">
+  <p>A model built from reports about customers describes the reports. Toyota's remedy is <b>genchi genbutsu</b>: the actual place and the actual thing, usually shortened to go and see. The <b>gemba</b> is the place where the customer's life happens. An agent cannot stand where a customer stands, so the repository grades each piece of evidence by how close it sits to a real person.</p>
+ </div>
+<figure class="fig"><svg viewBox="0 0 820 398" role="img" aria-label="Evidence ladder from simulated customers, refused, up to observed" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif"><text x="0" y="24" font-size="14" font-weight="600" fill="#6B6B6B" text-anchor="start">Grounding grade</text><text x="0" y="44" font-size="13" font-weight="500" fill="#9A9A9A" text-anchor="start">strongest at the top</text><rect x="0" y="64" width="720" height="58" fill="#1A1A1A" stroke="none" stroke-width="0"/><text x="18" y="90" font-size="19" font-weight="800" fill="#fff" text-anchor="start">Observed</text><text x="18" y="110" font-size="13" font-weight="500" fill="#fff" text-anchor="start">a person watched it happen</text><rect x="0" y="130" width="600" height="58" fill="#4a4a4a" stroke="none" stroke-width="0"/><text x="18" y="156" font-size="19" font-weight="800" fill="#fff" text-anchor="start">Recorded</text><text x="18" y="176" font-size="13" font-weight="500" fill="#fff" text-anchor="start">raw transcripts, tickets, replays</text><rect x="0" y="196" width="480" height="58" fill="#8a8a8a" stroke="none" stroke-width="0"/><text x="18" y="222" font-size="19" font-weight="800" fill="#fff" text-anchor="start">Walked</text><text x="18" y="242" font-size="13" font-weight="500" fill="#fff" text-anchor="start">an agent used the real product</text><rect x="0" y="262" width="360" height="58" fill="#d4d4d4" stroke="none" stroke-width="0"/><text x="18" y="288" font-size="19" font-weight="800" fill="#1A1A1A" text-anchor="start">Reported</text><text x="18" y="308" font-size="13" font-weight="500" fill="#1A1A1A" text-anchor="start">someone else&#8217;s summary</text><rect x="0" y="328" width="240" height="58" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="18" y="354" font-size="17" font-weight="800" fill="#1A1A1A" text-anchor="start">Simulated customers</text><text x="18" y="374" font-size="13" font-weight="500" fill="#6B6B6B" text-anchor="start">refused outright</text></svg></figure>
+ <div class="tablewrap"><table>
+  <thead><tr><th>Rung</th><th>What it is</th><th>What the repository does</th></tr></thead>
+  <tbody>
+   <tr><td>Simulated participants</td><td>A language model playing customers</td><td>Refuses them.</td></tr>
+   <tr><td>Reports</td><td>Someone else's summary or study</td><td>Grades them reported, the weakest.</td></tr>
+   <tr><td>Raw artefacts</td><td>Transcripts, tickets, session replays, event data</td><td>Hashes them, checks quotations and grades them recorded.</td></tr>
+   <tr><td>A walk</td><td>An agent uses the real product in a named test environment</td><td>Grades it walked. It shows the place and never grounds a circumstance alone.</td></tr>
+   <tr><td>An interview</td><td>An agent moderates with consenting participants</td><td>Lints the guide and needs a person to approve its exact text and a consent reference.</td></tr>
+   <tr><td>A visit</td><td>A person watches or listens where it happens</td><td>An agent prepares the brief. Only the person records it.</td></tr>
+  </tbody></table></div>
+ <div class="body"><p>The engine proves that a quotation appears in the evidence word for word. It cannot prove that the quotation supports the claim, and it cannot tell whether the circumstances are the right ones. That depends on the research behind them.</p></div>
+</section>
+
+<section class="num" id="adapt">
+ <span class="kick"><span class="n">05</span><span class="l">Move three: adapt when wrong</span></span>
+ <h2 class="sec">Stop when the model is wrong.</h2>
+ <div class="body"><p>Every gate gives one of three answers, and each is an expected result with a named owner. The model is judged like any other standard: its predictions are set against what happened, its merges go stale on their review dates, and its residual rises when people do things it cannot place.</p></div>
+ <div class="three">
+  <div class="tile"><div class="k">Advance</div><h3>Evidence is complete</h3><p>Every pass level is met by evidence from an independent checker.</p></div>
+  <div class="tile"><div class="k">Return</div><h3>Back to the cause</h3><p>The work goes back to the stage that got it wrong, with reasons attached. A missed outcome returns to understand.</p></div>
+  <div class="tile dark"><div class="k">Stop</div><h3>A person decides</h3><p>A measure is in a stop state, gaming is suspected, the model no longer fits, or the attempt limit is reached. A named person is asked.</p></div>
+ </div>
+ <div class="body" style="margin-top:32px"><p>Exit codes are 0 for advance, 1 for return and 2 for stop, so CI can act on them. Measures are read against their own baseline using control-chart rules, and every flow measure is paired with a guardrail, so a speed-up that costs quality is flagged as suspected gaming.</p></div>
+</section>
+
+<section class="num" id="dual">
+ <span class="kick"><span class="n">06</span><span class="l">How it models the dual-track method</span></span>
+ <h2 class="sec">Discovery runs ahead of delivery.</h2>
+ <div class="body">
+  <p>The agents use the same model as the <a href="https://jamieacutt.com/dual-track-method/v2/">dual-track method</a>. Two tracks run at once. <b>Discovery</b> works out what to build and runs ahead. <b>Delivery</b> builds it. The seven stages split between them, and the maintain stage closes the loop by returning a ranked list of what to learn next.</p>
+ </div>
+ <figure class="fig"><svg viewBox="0 0 1000 392" role="img" aria-label="Two tracks: discovery runs ahead through understand, plan and design, passes a gate, and delivery builds, tests and deploys. Maintain returns a ranked list of what to learn next." xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1A1A1A"/></marker></defs><text x="44" y="40" font-size="14" font-weight="700" fill="#1A1A1A" text-anchor="start">DISCOVERY runs ahead: what to build</text><rect x="0" y="52" width="1000" height="104" fill="#F2F2F2" stroke="none" stroke-width="0"/><text x="44" y="196" font-size="14" font-weight="700" fill="#1A1A1A" text-anchor="start">DELIVERY: build it and show it works</text><rect x="1" y="208" width="998" height="104" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><rect x="60" y="80" width="150" height="48" fill="#1A1A1A" stroke="none" stroke-width="0"/><text x="135" y="110" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Understand</text><rect x="230" y="80" width="150" height="48" fill="#1A1A1A" stroke="none" stroke-width="0"/><text x="305" y="110" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Plan</text><rect x="400" y="80" width="150" height="48" fill="#1A1A1A" stroke="none" stroke-width="0"/><text x="475" y="110" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Design</text><line x1="212" y1="104" x2="226" y2="104" stroke="#1A1A1A" stroke-width="2"/><line x1="382" y1="104" x2="396" y2="104" stroke="#1A1A1A" stroke-width="2"/><line x1="552" y1="104" x2="634" y2="104" stroke="#1A1A1A" stroke-width="2" marker-end="url(#ah)"/><text x="593" y="92" font-size="12" font-weight="500" fill="#6B6B6B" text-anchor="middle">validated</text><line x1="640" y1="56" x2="640" y2="308" stroke="#1A1A1A" stroke-width="3" stroke-dasharray="3 6"/><text x="640" y="334" font-size="14" font-weight="700" fill="#1A1A1A" text-anchor="middle">The gate: advance, or return with a reason</text><path d="M640 104 V260 H676" fill="none" stroke="#1A1A1A" stroke-width="2" marker-end="url(#ah)"/><rect x="680" y="236" width="96" height="48" fill="#1A1A1A" stroke="none" stroke-width="0"/><text x="728" y="266" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Build</text><rect x="786" y="236" width="96" height="48" fill="#1A1A1A" stroke="none" stroke-width="0"/><text x="834" y="266" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Test</text><rect x="892" y="236" width="96" height="48" fill="#1A1A1A" stroke="none" stroke-width="0"/><text x="940" y="266" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Deploy</text><path d="M940 288 V362 H24 V160" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ah)"/><rect x="270" y="346" width="460" height="32" fill="#fff" stroke="none" stroke-width="0"/><text x="500" y="368" font-size="14" font-weight="700" fill="#1A1A1A" text-anchor="middle">Maintain: a ranked list of what to learn next</text></svg></figure>
+ <div class="tablewrap"><table>
+  <thead><tr><th>Dual-track method</th><th>In this repository</th></tr></thead>
+  <tbody>
+   <tr><td>Frame the opportunity</td><td>The customer compass and the behaviour model, written up as an opportunity brief.</td></tr>
+   <tr><td>Learn and validate</td><td>Understand, plan and design, grounded in first-hand evidence.</td></tr>
+   <tr><td>Pass the gate</td><td>Each gate returns advance, return or stop, with its reasons in plain words.</td></tr>
+   <tr><td>Build and ship</td><td>Build, test and deploy.</td></tr>
+   <tr><td>Measure and feed back</td><td>Maintain ranks what to learn next, and the loop returns to discovery.</td></tr>
+  </tbody></table></div>
+ <h3 class="sub3">The customer compass</h3>
+ <div class="split">
+  <div class="body">
+   <p>Every model now starts with a compass: the <b>vision</b> for the customer, the <b>outcome</b> that should change, and the <b>customer</b> the work serves. Two flags then say whether the outcome is known and whether the method is known. Only when both are known is the work a recipe that can go straight to delivery. In the other three corners it is discovery, and it ends when the model is accepted, not on a date.</p>
+   <p>The engine refuses to accept a model without a compass, and the challenger agent checks that nothing is marked known without evidence.</p>
+  </div>
+  <div><figure class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="Two by two of outcome known or unknown against method known or unknown. Only the corner where both are known is a recipe. The other three are discovery." xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif"><text x="0" y="24" font-size="16" font-weight="800" fill="#1A1A1A" text-anchor="start">Name the corner before planning</text><text x="370" y="62" font-size="14" font-weight="600" fill="#6B6B6B" text-anchor="middle">Method known</text><text x="620" y="62" font-size="14" font-weight="600" fill="#6B6B6B" text-anchor="middle">Method unknown</text><text x="170" y="118" font-size="14" font-weight="600" fill="#6B6B6B" text-anchor="end">Outcome known</text><text x="170" y="228" font-size="14" font-weight="600" fill="#6B6B6B" text-anchor="end">Outcome unknown</text><rect x="250" y="76" width="240" height="100" fill="#1A1A1A" stroke="none" stroke-width="0"/><text x="270" y="120" font-size="24" font-weight="800" fill="#fff" text-anchor="start">Recipe</text><text x="270" y="146" font-size="13" font-weight="500" fill="#fff" text-anchor="start">Delivery. Both are known.</text><rect x="500" y="76" width="240" height="100" fill="#F2F2F2" stroke="none" stroke-width="0"/><text x="520" y="120" font-size="24" font-weight="800" fill="#1A1A1A" text-anchor="start">Discovery</text><text x="520" y="146" font-size="13" font-weight="500" fill="#6B6B6B" text-anchor="start">Judged by what it learns.</text><rect x="250" y="186" width="240" height="100" fill="#F2F2F2" stroke="none" stroke-width="0"/><text x="270" y="230" font-size="24" font-weight="800" fill="#1A1A1A" text-anchor="start">Discovery</text><text x="270" y="256" font-size="13" font-weight="500" fill="#6B6B6B" text-anchor="start">Judged by what it learns.</text><rect x="500" y="186" width="240" height="100" fill="#F2F2F2" stroke="none" stroke-width="0"/><text x="520" y="230" font-size="24" font-weight="800" fill="#1A1A1A" text-anchor="start">Discovery</text><text x="520" y="256" font-size="13" font-weight="500" fill="#6B6B6B" text-anchor="start">Judged by what it learns.</text></svg></figure></div>
+ </div>
+ <h3 class="sub3">Artefacts people can read</h3>
+ <div class="body"><p>Agents work in files, and people should not have to. After any run, <code>make summary</code> writes one page in plain English with four parts: the opportunity brief, the success brief, each gate decision with its reasons, and what to learn next. AI proposes at every step, in the method's terms amplifying (diverge) and then attenuating (converge), and a person decides at every gate.</p></div>
+ <div class="body"><p class="small">What is not modelled: the method's six gate conditions, its stocks and flows with a buffer of validated backlog, and its RACI. The repository has gates of its own and no backlog. The <a href="https://github.com/cuttsey/cybernetic-sdlc/blob/main/docs/dual-track.md">mapping note</a> lists the gaps.</p></div>
+</section>
+
+<section class="num" id="agents">
+ <span class="kick"><span class="n">07</span><span class="l">The agents</span></span>
+ <h2 class="sec">Nine agents, twelve skills.</h2>
+ <div class="body"><p>The repository holds the agents that perform the loop as well as the gates that judge it. They are written for Claude Code. There is one skill for each stage, one that runs the whole loop, three for going to see, and one for fetching data from the firm’s systems safely.</p></div>
+ <div class="split">
+  <div>
+   <h3 style="margin:0 0 14px;font-weight:800;letter-spacing:-0.03em;font-size:22px">Agents</h3>
+   <ul class="cols" style="columns:2">
+    <li><b>builder</b></li><li><b>challenger</b></li><li><b>designer</b></li><li><b>drafter</b></li><li><b>interviewer</b></li><li><b>monitor</b></li><li><b>releaser</b></li><li><b>researcher</b></li><li><b>walker</b></li>
+   </ul>
+  </div>
+  <div>
+   <h3 style="margin:0 0 14px;font-weight:800;letter-spacing:-0.03em;font-size:22px">Skills</h3>
+   <ul class="cols" style="columns:2">
+    <li><code>steer-understand</code></li><li><code>steer-plan</code></li><li><code>steer-design</code></li><li><code>steer-build</code></li><li><code>steer-test</code></li><li><code>steer-deploy</code></li><li><code>steer-maintain</code></li><li><code>steer-loop</code></li><li><code>steer-observe</code></li><li><code>steer-walk</code></li><li><code>steer-interview</code></li><li><code>steer-connect</code></li>
+   </ul>
+  </div>
+ </div>
+ <div class="body"><p>An agent cannot approve its own build. Producers record their work through a command that refuses any producer who is not an agent. Approval is a separate command that refuses agents, refuses the producer of the work and refuses stages that machines check. An independent <b>challenger</b> attacks the work before a person sees it.</p></div>
+</section>
+
+<section class="num" id="enterprise">
+ <span class="kick"><span class="n">08</span><span class="l">At enterprise scale</span></span>
+ <h2 class="sec">From a button to the balance sheet.</h2>
+ <div class="body"><p>A large firm needs two more things. The first is a goal hierarchy, so a design measure can be traced up to the financial and conduct outcomes the board answers for. The second is a safe way to bring in data about the customer from the systems that hold it.</p></div>
+ <h3 style="margin:32px 0 12px;font-weight:800;letter-spacing:-0.03em;font-size:28px">The outcomes hierarchy</h3>
+ <figure class="fig"><svg viewBox="0 0 1000 520" role="img" aria-label="The outcomes hierarchy as a tree. Two enterprise outcomes at the top, servicing cost and upheld complaints. Below, contacts about address changes feeds servicing cost. Two customer outcomes sit under it, one of which feeds upheld complaints. Two experience measures, completion rate and effort, feed the first customer outcome, and three delivery measures feed completion rate. Each link has a grade." xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1A1A1A"/></marker></defs><rect x="0" y="0" width="150" height="56" fill="#1A1A1A"/><text x="14" y="23" font-size="12" font-weight="500" fill="#d0d0d0">T0</text><text x="14" y="43" font-size="12.5" font-weight="800" fill="#fff">Enterprise outcome</text><rect x="0" y="100" width="150" height="56" fill="#F2F2F2"/><text x="14" y="123" font-size="12" font-weight="500" fill="#6B6B6B">T1</text><text x="14" y="143" font-size="12.5" font-weight="800" fill="#1A1A1A">Business outcome</text><rect x="0" y="200" width="150" height="56" fill="#F2F2F2"/><text x="14" y="223" font-size="12" font-weight="500" fill="#6B6B6B">T2</text><text x="14" y="243" font-size="12.5" font-weight="800" fill="#1A1A1A">Customer outcome</text><rect x="0" y="300" width="150" height="56" fill="#F2F2F2"/><text x="14" y="323" font-size="12" font-weight="500" fill="#6B6B6B">T3</text><text x="14" y="343" font-size="12.5" font-weight="800" fill="#1A1A1A">Experience measure</text><rect x="0" y="400" width="150" height="56" fill="#F2F2F2"/><text x="14" y="423" font-size="12" font-weight="500" fill="#6B6B6B">T4</text><text x="14" y="443" font-size="12.5" font-weight="800" fill="#1A1A1A">Delivery and health</text><path d="M370 100 V59" fill="none" stroke="#1A1A1A" stroke-width="2" marker-end="url(#ah2)"/><text x="382" y="82" font-size="12" font-weight="600" fill="#6B6B6B">reported: about GBP 8 to 12 per contact avoided</text><path d="M370 200 V159" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray='6 5' marker-end="url(#ah2)"/><text x="382" y="182" font-size="12" font-weight="600" fill="#6B6B6B">assumed</text><path d="M800 200 V59" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray='6 5' marker-end="url(#ah2)"/><text x="812" y="182" font-size="12" font-weight="600" fill="#6B6B6B">assumed</text><path d="M300 300 V259" fill="none" stroke="#1A1A1A" stroke-width="2" marker-end="url(#ah2)"/><text x="236" y="282" font-size="12" font-weight="600" fill="#6B6B6B">observed</text><path d="M800 300 V278 H470 V259" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray='6 5' marker-end="url(#ah2)"/><text x="620" y="272" font-size="12" font-weight="600" fill="#6B6B6B">assumed</text><path d="M300 400 V378" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="6 5"/><path d="M570 400 V378" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="6 5"/><path d="M855 400 V378" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="6 5"/><path d="M300 378 H855" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="6 5"/><path d="M440 378 V359" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray='6 5' marker-end="url(#ah2)"/><text x="452" y="372" font-size="12" font-weight="600" fill="#6B6B6B">assumed</text><rect x="170" y="0" width="400" height="56" fill="#1A1A1A"/><text x="184" y="24" font-size="15" font-weight="800" fill="#fff">Retail servicing cost</text><text x="184" y="43" font-size="12" font-weight="500" fill="#d0d0d0">GBP thousand a month. Finance</text><rect x="600" y="0" width="400" height="56" fill="#1A1A1A"/><text x="614" y="24" font-size="15" font-weight="800" fill="#fff">Upheld servicing complaints</text><text x="614" y="43" font-size="12" font-weight="500" fill="#d0d0d0">per 10,000 customers. Conduct risk</text><rect x="170" y="100" width="400" height="56" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="184" y="124" font-size="15" font-weight="800" fill="#1A1A1A">Contacts about address changes</text><text x="184" y="143" font-size="12" font-weight="500" fill="#6B6B6B">per month. Product owner</text><rect x="170" y="200" width="400" height="56" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="184" y="224" font-size="15" font-weight="800" fill="#1A1A1A">Change address without chasing</text><text x="184" y="243" font-size="12" font-weight="500" fill="#6B6B6B">desired outcome DO-1 in the model</text><rect x="600" y="200" width="400" height="56" fill="#fff" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="5 4"/><text x="614" y="224" font-size="15" font-weight="800" fill="#1A1A1A">Defeated by checks, helped fast</text><text x="614" y="243" font-size="12" font-weight="500" fill="#6B6B6B">DO-3. No experience measure yet</text><rect x="170" y="300" width="400" height="56" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="184" y="324" font-size="15" font-weight="800" fill="#1A1A1A">Online completion rate</text><text x="184" y="343" font-size="12" font-weight="500" fill="#6B6B6B">task success. Design</text><rect x="600" y="300" width="400" height="56" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="614" y="324" font-size="15" font-weight="800" fill="#1A1A1A">Effort after an address change</text><text x="614" y="343" font-size="12" font-weight="500" fill="#6B6B6B">happiness, survey. Design</text><rect x="170" y="400" width="260" height="56" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="184" y="424" font-size="15" font-weight="800" fill="#1A1A1A">Escaped defects</text><text x="184" y="443" font-size="12" font-weight="500" fill="#6B6B6B">per week. Engineering</text><rect x="440" y="400" width="260" height="56" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="454" y="424" font-size="15" font-weight="800" fill="#1A1A1A">Time to first review</text><text x="454" y="443" font-size="12" font-weight="500" fill="#6B6B6B">hours. Engineering</text><rect x="710" y="400" width="290" height="56" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><text x="724" y="424" font-size="15" font-weight="800" fill="#1A1A1A">Service speed, 95th percentile</text><text x="724" y="443" font-size="12" font-weight="500" fill="#6B6B6B">ms. Engineering</text><line x1="0" y1="490" x2="44" y2="490" stroke="#1A1A1A" stroke-width="2"/><text x="54" y="494" font-size="12" font-weight="600" fill="#6B6B6B">link backed by a finance figure or an observation</text><line x1="400" y1="490" x2="444" y2="490" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="6 5"/><text x="454" y="494" font-size="12" font-weight="600" fill="#6B6B6B">link that is an assumption to test</text><rect x="700" y="482" width="22" height="16" fill="#fff" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="5 4"/><text x="730" y="494" font-size="12" font-weight="600" fill="#6B6B6B">gap: no measure yet</text></svg><figcaption>Synthetic example. A second claim, that completion rate moves contacts directly, is graded observed and is not drawn.</figcaption></figure>
+ <div class="body"><p>Every step up is a claim with a mechanism, a grade, an owner and a review date, and some carry a predicted effect range. The engine follows an intent&#8217;s outcome to the top, multiplies the ranges and names the weakest link. In the example, meeting the contacts target is predicted to lower servicing cost by between 9.6 and 14.4 thousand pounds a month, and the weakest link is graded <b>reported</b>. Each link is also tested against the readings, so the business model can be shown wrong in the same way the customer model can. The gap beside the second customer outcome is deliberate: the tree shows where nobody can yet say how an outcome would be measured. All figures are synthetic.</p></div>
+ <h3 style="margin:40px 0 12px;font-weight:800;letter-spacing:-0.03em;font-size:28px">Bringing in the customer&#8217;s data</h3>
+ <div class="body"><p>Agents reach the firm&#8217;s systems through MCP servers that the data owners run. Each source is registered once, with its grade, privacy class, lawful basis, owner and freshness promise. A single ingest command is the only way in. It refuses an unregistered source, stops personal data before anything is stored, and takes the grade from the register, not from the agent.</p></div>
+ <div class="tablewrap"><table>
+  <thead><tr><th>Source</th><th>Lands as</th><th>Grade</th><th>Privacy class</th><th>Feeds</th></tr></thead>
+  <tbody>
+   <tr><td>Contact centre transcripts</td><td>Raw transcript</td><td>Recorded</td><td>Redacted</td><td>Contacts, resolution time</td></tr>
+   <tr><td>Research repository</td><td>Raw observation</td><td>Observed</td><td>Consented</td><td>Customer outcomes</td></tr>
+   <tr><td>Product analytics and funnels</td><td>Readings</td><td>Recorded</td><td>No personal data</td><td>Completion rate</td></tr>
+   <tr><td>Post-task survey</td><td>Readings</td><td>Reported</td><td>Redacted</td><td>Effort score</td></tr>
+   <tr><td>Case management</td><td>Raw ticket</td><td>Recorded</td><td>Redacted</td><td>Resolution time</td></tr>
+   <tr><td>Complaints register</td><td>Readings</td><td>Recorded</td><td>No personal data</td><td>Conduct outcome</td></tr>
+   <tr><td>Finance warehouse</td><td>Readings</td><td>Reported</td><td>No personal data</td><td>Servicing cost</td></tr>
+  </tbody></table></div>
+ <h3 style="margin:40px 0 12px;font-weight:800;letter-spacing:-0.03em;font-size:28px">What exists today</h3>
+ <div class="body"><p>This is what a search found in December 2026. It is not a recommendation, and the register does not yet name products. Coverage is uneven.</p></div>
+ <div class="tablewrap"><table>
+  <thead><tr><th>Source class</th><th>MCP servers found</th><th>State and caveat</th></tr></thead>
+  <tbody>
+<tr><td>Product analytics</td><td><a href="https://amplitude.com/docs/en/amplitude-ai/amplitude-mcp">Amplitude</a>, Mixpanel, PostHog, Fullstory, <a href="https://www.developersdigest.tech/mcp-servers/amplitude">Adobe Analytics</a></td><td>Official servers, OAuth. Amplitude can read and modify, so read-only comes from the role the agent signs in with. Amplitude has a separate EU server.</td></tr>
+<tr><td>Session replay</td><td><a href="https://developer.fullstory.com/mcp/tools-reference/">Fullstory</a></td><td>Official, sign-in required, never modifies saved objects. No Contentsquare or Hotjar server found. Replay shows what people type, so masking comes first.</td></tr>
+<tr><td>Research repository</td><td><a href="https://docs.dovetail.com/developer-docs/docs/dovetail-mcp">Dovetail</a></td><td>Official, runs locally, uses a personal API token. Use a service account so calls are not tied to one person.</td></tr>
+<tr><td>Surveys</td><td><a href="https://www.metabase.com/integrations/qualtrics">Qualtrics</a></td><td>Hosted servers described as experimental. Sources disagree on whether it is official, so check with Qualtrics.</td></tr>
+<tr><td>Finance and warehouse</td><td><a href="https://docs.snowflake.com/user-guide/snowflake-cortex/cortex-agents-mcp">Snowflake managed server</a></td><td>Read-only by default and bound to a role, so the control sits in the warehouse. The strongest fit. Other warehouses were not checked.</td></tr>
+<tr><td>Contact centre transcripts</td><td>Gong (sales calls), <a href="https://developer.webex.com/mcp/docs/contact-center-operation-mcp-server">Webex Contact Center</a> (operations), Genesys Cloud (community only)</td><td>The weakest area. No first-party transcript server found for Genesys, and NICE was not checked. The usual route is transcribe and redact in the platform team&#8217;s pipeline, land it in the warehouse, expose a read-only view.</td></tr>
+<tr><td>Tickets</td><td>Zendesk general server announced May 2026</td><td>Not shipped at the last report, and every working server was third-party. Salesforce, ServiceNow and Pega were not searched.</td></tr>
+<tr><td>Complaints, CRM, app reviews</td><td>Not searched</td><td>No findings. Ask the data owners.</td></tr>
+  </tbody></table></div>
+ <div class="three" style="margin-top:32px">
+  <div class="tile"><div class="k">One</div><h3>Most servers can write</h3><p>Read-only has to come from the role or seat each source is connected with. The register should record that identity and who approved it.</p></div>
+  <div class="tile"><div class="k">Two</div><h3>Maturity varies</h3><p>Some servers are first-party, some are community-built and some are announced. Community servers should stay away from regulated data by default.</p></div>
+  <div class="tile dark"><div class="k">Three</div><h3>Land it in the warehouse</h3><p>Where a vendor server is immature, route data through the warehouse and expose only aggregate, pre-redacted views.</p></div>
+ </div>
+ <div class="body" style="margin-top:32px"><p>The repository builds the goal tree, the register, ingest and the personal-data scanner, with tests. It specifies and does not build the MCP servers, layered standards across domains, the approval workflow, the cadence and the rollout plan. The enterprise guide marks which is which and cites the FCA Consumer Duty, the HEART framework and MCP security guidance.</p></div>
+ <div class="btns" style="margin-top:12px"><a class="pill" href="https://github.com/cuttsey/cybernetic-sdlc/blob/main/docs/enterprise.md">Read the enterprise guide</a></div>
+</section>
+
+<section class="num" id="runs" aria-labelledby="runs-h">
+ <span class="kick"><span class="n">09</span><span class="l">Proof</span></span>
+ <h2 class="sec" id="runs-h">Watch it refuse to proceed.</h2>
+ <div class="body"><p>The example repository includes six runs in which the system stops or returns the work. Each exits with a code a pipeline can act on.</p></div>
+ <div class="cards">
+  <article class="card"><span class="state return">Return</span><h3>Scope breach</h3><div class="sub">exit code 1</div><p>The build touched the autonomy policy, so the build gate returns the work to design.</p></article>
+  <article class="card"><span class="state">Stop</span><h3>Gaming</h3><div class="sub">exit code 2</div><p>Review time improved while escaped defects crept up. The deploy gate stops and escalates to the release manager.</p></article>
+  <article class="card"><span class="state">Stop</span><h3>Too many attempts</h3><div class="sub">exit code 2</div><p>The test stage has been attempted four times. The gate stops and escalates to the tech lead.</p></article>
+  <article class="card"><span class="state return">Return</span><h3>Hidden group</h3><div class="sub">exit code 1</div><p>The headline outcome is met, but a group is completing at 58 in 100 against a limit of 70. The loop returns to understand.</p></article>
+  <article class="card"><span class="state return">Return</span><h3>Second-hand evidence</h3><div class="sub">exit code 1</div><p>Every circumstance rests on reports and nobody has seen a customer. The understand gate returns until someone goes and looks.</p></article>
+  <article class="card"><span class="state">Stop</span><h3>Unmodelled demand</h3><div class="sub">exit code 2</div><p>A quarter of contacts fit no circumstance in the model. The loop stops before anything more is built.</p></article>
+ </div>
+</section>
+
+<section class="num" id="run">
+ <span class="kick"><span class="n">10</span><span class="l">Run it</span></span>
+ <h2 class="sec">Run it yourself.</h2>
+ <div class="body"><p>There is nothing to install. The engine uses the Python standard library alone, and you need Python 3.11 or later and <code>make</code>.</p></div>
+<pre><code>git clone https://github.com/cuttsey/cybernetic-sdlc.git
+cd cybernetic-sdlc
+make test       # engine tests
+make demo       # validate, run the acceptance checks, clear all seven gates
+make chain      # trace what people want to the checks that prove it
+make demo-all   # the clean run, then six scenarios where the system refuses to proceed</code></pre>
+ <div class="body"><p>To run it with agents, open the repository in Claude Code and ask it to run the loop for an intent. The <code>steer-loop</code> skill starts each stage's agent, has the challenger attack the work, runs the gate, and stops for a person wherever the stage card says a person decides. All example data is synthetic.</p></div>
+ <div class="btns" style="margin-top:12px"><a class="pill" href="https://github.com/cuttsey/cybernetic-sdlc">Open on GitHub</a></div>
+</section>
+</div>
+
+<section class="cta" id="article">
+ <div class="wrap">
+  <h2>The full argument is in the article.</h2>
+  <p>Seven questions every stage must answer, the goal ladder, real measures, exit criteria, where people fit, the failure modes, and a thirty day adoption path.</p>
+  <a class="pill light" href="article.html">Read the article</a>
+ </div>
+</section>
+</main>
+
+<section class="refsec"><div class="wrap">
+ <div class="refs">
+  <h4>References</h4>
+  <ol>
+   <li>Allen, J., Reichheld, F., Hamilton, B. and Markey, R. (2005) <a href="https://media.bain.com/bainweb/PDFs/cms/hotTopics/closingdeliverygap.pdf">Closing the delivery gap</a>. Bain and Company.</li>
+   <li>Anthropic (2026) <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">The AI-native SDLC playbook</a>.</li>
+   <li>Ashby, W. R. (1956) <em>An Introduction to Cybernetics</em>. London: Chapman and Hall.</li>
+   <li>Beer, S. (1979) <em>The Heart of Enterprise</em>. Chichester: Wiley.</li>
+   <li>Conant, R. C. and Ashby, W. R. (1970) Every good regulator of a system must be a model of that system. <em>International Journal of Systems Science</em>, 1(2), pp. 89 to 97.</li>
+   <li>Liker, J. K. (2004) <em>The Toyota Way</em>. New York: McGraw-Hill.</li>
+   <li>Torres, T. (2023) <a href="https://www.producttalk.org/adoption-of-discovery-habits/">Insights from the CDH Benchmark Survey</a>. Product Talk.</li>
+   <li>Ulwick, A. W. (2005) <em>What Customers Want</em>. New York: McGraw-Hill.</li>
+  </ol>
+ </div>
+</div></section>
+<footer class="ft">
+ <div class="wrap">
+  <div class="ft-top">
+   <div class="ft-brand">
+    <a class="ft-logo" href="#top" aria-label="Cybernetic SDLC home"><img src="logo-inv.png" width="32" height="32" alt=""><span>Cybernetic SDLC</span></a>
+    <p class="ft-tag">Teach agents to be customer obsessed.<br>Adaptive software that powers better customer outcomes.</p>
+    <p class="ft-meta">Open source, MIT licence. December 2026.</p>
+   </div>
+   <nav class="ft-cols" aria-label="Footer">
+    <div><h3>Learn</h3><a href="#walk">The walkthrough</a><a href="#problem">The problem</a><a href="#idea">The idea</a><a href="#model">Model the customer</a><a href="#gemba">Go to the gemba</a><a href="#adapt">Adapt when wrong</a><a href="#dual">Dual-track</a><a href="#enterprise">At enterprise scale</a></div>
+    <div><h3>Use it</h3><a href="https://github.com/cuttsey/cybernetic-sdlc">Get the repository</a><a href="#run">Run it</a><a href="#agents">The agents</a><a href="https://github.com/cuttsey/cybernetic-sdlc/blob/main/docs/dual-track.md">Mapping note</a><a href="https://github.com/cuttsey/cybernetic-sdlc/blob/main/docs/enterprise.md">Enterprise guide</a></div>
+    <div><h3>Showcase</h3><a href="article.html">The article</a><a href="#runs">Six refusal runs</a><a href="https://jamieacutt.com/dual-track-method/v2/">Dual-track method</a><a href="https://jamieacutt.com/fastidious">Fastidious</a></div>
+    <div><h3>Project</h3><a href="https://github.com/cuttsey/cybernetic-sdlc">GitHub</a><a href="https://jamieacutt.com">Jamie Acutt</a><a href="https://jamieacutt.com/papers">Research</a><a href="https://jamieacutt.com/contact">Get in touch</a></div>
+   </nav>
+  </div>
+  <div class="ft-word" aria-hidden="true">Cybernetic SDLC</div>
+  <div class="ft-bar">
+   <p>Built with Claude. The example data is synthetic, and the people, services and figures in the worked example are invented to demonstrate the method. Designed and built by Jamie Acutt.</p>
+   <a href="#top" class="ft-up">Back to top</a>
+  </div>
+ </div>
+</footer>
+</body>
+</html>

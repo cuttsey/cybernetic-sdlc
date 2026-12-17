@@ -1,0 +1,218 @@
+# The goal hierarchy of the business, from money down to the delivery system.
+# This file is a standard. Finance, product, design and engineering own different tiers; changes need a recorded approval.
+#
+#   T0  enterprise outcomes: the financial and regulatory results the board is held to
+#   T1  business outcomes: what a division or proposition must move to deliver T0
+#   T2  customer outcomes: what people achieve or stop having to do (the desired outcomes in the behaviour models)
+#   T3  experience measures: task success, effort, time, satisfaction. The UX tier (HEART categories go in `heart`)
+#   T4  delivery and health: the measures that steer the work itself
+#
+# Each [[link]] is a CLAIM that a lower node moves a higher one. It carries a mechanism, a predicted effect range
+# and a grade for how well it is known. The engine chains the claims, shows the predicted effect with its weakest link,
+# and tests each link against the readings. The numbers here are synthetic.
+
+[tiers]
+0 = "Enterprise outcome"
+1 = "Business outcome"
+2 = "Customer outcome"
+3 = "Experience measure"
+4 = "Delivery and health"
+
+# ---- T0 ----------------------------------------------------------------------------------------------
+[[node]]
+id = "G-0-1"
+tier = 0
+name = "Retail servicing cost to serve"
+unit = "GBP thousand per month"
+direction = "lower_better"
+owner = "human:finance-partner"
+source = "finance-warehouse"
+reading = "data/readings/finance.servicing_cost_gbp_k.csv"
+
+[[node]]
+id = "G-0-2"
+tier = 0
+name = "Conduct risk: upheld complaints about servicing"
+unit = "upheld complaints per 10,000 customers"
+direction = "lower_better"
+owner = "human:conduct-risk-lead"
+source = "complaints-system"
+
+# ---- T1 ----------------------------------------------------------------------------------------------
+[[node]]
+id = "G-1-1"
+tier = 1
+name = "Servicing contacts about address changes"
+unit = "contacts per month"
+direction = "lower_better"
+owner = "human:product-owner"
+measure = "outcome.address_change_contacts"
+source = "contact-centre-transcripts"
+
+# ---- T2 ----------------------------------------------------------------------------------------------
+[[node]]
+id = "G-2-1"
+tier = 2
+name = "People change their address without chasing anyone"
+model_outcome = "MOD-0001:DO-1"
+unit = "share of changes finished online"
+direction = "higher_better"
+owner = "human:product-owner"
+source = "product-analytics"
+
+[[node]]
+id = "G-2-2"
+tier = 2
+name = "People the online checks defeat are helped quickly"
+model_outcome = "MOD-0001:DO-3"
+unit = "working days to resolve"
+direction = "lower_better"
+owner = "human:service-owner"
+source = "case-management"
+
+# ---- T3 ----------------------------------------------------------------------------------------------
+[[node]]
+id = "G-3-1"
+tier = 3
+name = "Online address change completion rate"
+heart = "task success"
+unit = "percent of started changes completed"
+direction = "higher_better"
+owner = "human:lead-designer"
+source = "product-analytics"
+reading = "data/readings/ux.address_change_completion_rate.csv"
+
+[[node]]
+id = "G-3-2"
+tier = 3
+name = "Effort reported after an address change"
+heart = "happiness"
+unit = "customer effort score, 1 to 7"
+direction = "lower_better"
+owner = "human:lead-designer"
+source = "post-task-survey"
+
+# ---- T4 ----------------------------------------------------------------------------------------------
+[[node]]
+id = "G-4-1"
+tier = 4
+name = "Escaped defects"
+unit = "defects per week"
+direction = "lower_better"
+owner = "human:service-owner"
+measure = "health.escaped_defects"
+
+[[node]]
+id = "G-4-2"
+tier = 4
+name = "Time to first review"
+unit = "hours"
+direction = "lower_better"
+owner = "human:tech-lead"
+measure = "flow.time_to_first_review_hours"
+
+# ---- links: each one is a claim to be tested -----------------------------------------------------------
+[[node]]
+id = "G-4-3"
+tier = 4
+name = "Service speed, 95th percentile"
+unit = "milliseconds"
+direction = "lower_better"
+owner = "human:tech-lead"
+measure = "health.p95_latency_ms"
+
+[[link]]
+from = "G-1-1"
+to = "G-0-1"
+mechanism = "Every servicing contact costs a person's time to handle, so fewer contacts lower the cost of serving each customer."
+association = "same"
+effect_low = 0.008
+effect_high = 0.012
+effect_unit = "GBP thousand per month, per contact per month"
+grade = "reported"
+basis = "Finance unit-cost model, synthetic figure of GBP 8 to 12 of handling cost per contact."
+owner = "human:finance-partner"
+review_by = "2027-06-30"
+
+[[link]]
+from = "G-2-2"
+to = "G-0-2"
+mechanism = "People left waiting after an online failure complain; quicker help means fewer complaints that are upheld."
+association = "same"
+grade = "assumed"
+basis = "Complaint handlers' view. Untested."
+owner = "human:conduct-risk-lead"
+review_by = "2027-03-31"
+
+[[link]]
+from = "G-3-1"
+to = "G-1-1"
+mechanism = "People who finish online do not need to contact anyone, so a higher completion rate means fewer contacts."
+association = "inverse"
+effect_low = -90
+effect_high = -50
+effect_unit = "contacts per month, per percentage point of completion"
+grade = "observed"
+basis = "Compared in the readings across the first release months; not yet an experiment."
+owner = "human:product-owner"
+review_by = "2027-03-31"
+
+[[link]]
+from = "G-3-2"
+to = "G-2-1"
+mechanism = "Low effort means people finish the change themselves instead of giving up."
+association = "inverse"
+grade = "assumed"
+basis = "Design hypothesis. Needs the post-task survey to be live."
+owner = "human:lead-designer"
+review_by = "2027-03-31"
+
+[[link]]
+from = "G-3-1"
+to = "G-2-1"
+mechanism = "Completion of started changes is how finishing online is shown."
+association = "same"
+grade = "observed"
+basis = "Same event stream, defined differently."
+owner = "human:lead-designer"
+review_by = "2027-03-31"
+
+[[link]]
+from = "G-4-1"
+to = "G-3-1"
+mechanism = "Defects that reach customers break the flow and lower completion."
+association = "inverse"
+grade = "assumed"
+basis = "Engineering view. Untested."
+owner = "human:service-owner"
+review_by = "2027-03-31"
+
+[[link]]
+from = "G-4-2"
+to = "G-3-1"
+mechanism = "Slow review delays the fixes that keep the online flow working, so completion suffers."
+association = "inverse"
+grade = "assumed"
+basis = "Engineering view. Untested."
+owner = "human:tech-lead"
+review_by = "2027-03-31"
+
+[[link]]
+from = "G-4-3"
+to = "G-3-1"
+mechanism = "A slow service makes people abandon the form before they finish."
+association = "inverse"
+grade = "assumed"
+basis = "Common finding in web performance work; untested here."
+owner = "human:tech-lead"
+review_by = "2027-03-31"
+
+[[link]]
+from = "G-2-1"
+to = "G-1-1"
+mechanism = "People who finish the change online have no reason to contact anyone about it."
+association = "inverse"
+grade = "assumed"
+basis = "Direct mechanism, but the share finished online is not yet read separately from completion."
+owner = "human:product-owner"
+review_by = "2027-03-31"
